@@ -22,5 +22,5 @@
 
 
 # 6) Verification:
-- Test Connectivity: Confirm that a VM in VNet's "Subnet-Resources" can reach SA's Pvt Endpoint "Subnet-PvtEndpoint", while a VM outside the VNet cannot
+- Test Connectivity: Confirm that a VM in VNet's "Subnet-Resources" can reach SA's Pvt Endpoint in "Subnet-PvtEndpoint", while a VM outside the VNet is blocked from Pvt Endpoint
 - IaC: Practice Redeploying this Setup via ARM Template
