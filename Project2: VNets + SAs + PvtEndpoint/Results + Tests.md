@@ -26,3 +26,7 @@
 
 
 # 5) ARM Template
+- Exported a JSON Template of "RG-Project2"
+- Downloaded onto Local PC
+- Created a Test RG "RG-Project2-ARMTest" to deploy JSON Template In
+- Succeeded, RG Deleted
