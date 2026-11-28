@@ -15,3 +15,14 @@
 - Resides In "Subnet-PvtEndpoint" In East US, takes an IP from that Subnet's Address Space
 - (Private Endpoints in a Region can only communicate w VNets in that Region)
 - (Pvt Endpoints in East US To Communicate w VNets in Another Region, we need Global VNet Peering)
+
+
+# 4) NSG
+- Associated to "Subnet-PvtEndpoint"
+- Created An Inbound Rule w Priority 100, Allowing "Subnet-Resources" to Reach "Subnet-PvtEndpoint"
+- Created Another Inbound Rule w Priority 4000, Denying Any "VNet" to Reach "Any" (Subnet-PvtEndpoint)
+- Created An Outbound Rule w Priority 4000, Denying "Any" (Subnet-PvtEndpoint) to Reach Any "VNet"
+- ("Subnet-PvtEndpoint" still Auto-Sends Response Packets to "Subnet-Resources", despite Deny Rule)
+
+
+# 5) ARM Template
