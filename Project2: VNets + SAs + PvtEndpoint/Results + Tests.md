@@ -38,11 +38,17 @@
 
 # 6) Test Connection
 - Created a Test VM, Win11
-- In Test VM's Cmd, Ran "nslookup saproject2.blob.core.windows.net"
-- Alias redirected Req via Pvt DNS Zone, to Resolve to PvtEndpoint IP
+- In Cmd, Ran "nslookup saproject2.blob.core.windows.net"
+- Alias Redirected Req via Pvt DNS Zone, to Resolve SA's PubEndpoint to PvtEndpoint IP
 -  
 - In PwS, Ran "Test-NetConnection -ComputerName saproject2.blob.core.windows.net -Port 443"
 - Results prove NSG Inbound Allow Rule Allows HTTPS Traffic from "Subnet-Resources" To "Subnet-PvtEndpoint"
 -
-- Ran "curl.exe -i https://saproject2.blob.core.windows.net"
+- In PwS, Ran "curl.exe -i https://saproject2.blob.core.windows.net"
 - Proves Test VM in VNet-Project2 (Subnet-Resources), successfully Reached SA over PvtEndpoint
+-
+- In Local PC Cmd, Ran "nslookup saproject2.blob.core.windows.net"
+- Results proved Local PC Resolved PubEndpoint "saproject2.blob.core.windows.net" to SA's PubIP (57.150.155.33), Instead of PvtEndpoint IP (10.0.1.4)
+-
+- In Cmd, Ran "curl -i https://saproject2.blob.core.windows.net"/?comp=list""
+- Authorization Error proves Req was Blocked at Network Firewall, as Public Network Access is Disabled, AZ dropped Req before getting to check Creds
