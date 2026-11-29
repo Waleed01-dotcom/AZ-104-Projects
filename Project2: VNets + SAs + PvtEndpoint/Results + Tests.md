@@ -4,6 +4,8 @@
 - Another "Subnet-PvtEndpoint" for Private Endpoint to Reside in
 - (We can put Pvt Endpoint in "Subnet-Resoruces", but Best practice for Pvt Endpoints is Separate Subnets)
 
+- <img src="Screenshots/SS1.png" alt="VM Creation">
+
 # 2) Storage Account with Public Network Access Disabled
 - Created a SA "saproject2" in East US
 - SA Itself does not reside in a VNet
