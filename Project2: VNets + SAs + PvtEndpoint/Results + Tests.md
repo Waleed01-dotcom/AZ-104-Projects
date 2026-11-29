@@ -44,5 +44,5 @@
 - In PwS, Ran "Test-NetConnection -ComputerName saproject2.blob.core.windows.net -Port 443"
 - Results prove NSG Inbound Allow Rule Allows HTTPS Traffic from "Subnet-Resources" To "Subnet-PvtEndpoint"
 -
-- Ran "curl -i https://windows.net"
+- Ran "curl.exe -i https://saproject2.blob.core.windows.net"
 - Proves Test VM in VNet-Project2 (Subnet-Resources), successfully Reached SA over PvtEndpoint
