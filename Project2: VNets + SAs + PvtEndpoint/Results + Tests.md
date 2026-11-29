@@ -4,11 +4,16 @@
 - Another "Subnet-PvtEndpoint" for Private Endpoint to Reside in
 - (We can put Pvt Endpoint in "Subnet-Resoruces", but Best practice for Pvt Endpoints is Separate Subnets)
 
-- <img src="Screenshots/SS1.png" alt="VM Creation">
+<img src="Screenshots/SS1.png" alt="VM Creation">
+
+<img src="Screenshots/SS2.png" alt="VM Creation">
+
 
 # 2) Storage Account with Public Network Access Disabled
 - Created a SA "saproject2" in East US
 - SA Itself does not reside in a VNet
+
+<img src="Screenshots/SS3.png" alt="VM Creation">
 
 
 # 3) Private Endpoint
@@ -18,6 +23,16 @@
 - (Private Endpoints in a Region can only communicate w VNets in that Region)
 - (Pvt Endpoints in East US To Communicate w VNets in Another Region, we need Global VNet Peering)
 
+<img src="Screenshots/SS4.png" alt="VM Creation">
+
+<img src="Screenshots/SS4.1.png" alt="VM Creation">
+
+<img src="Screenshots/SS4.2.png" alt="VM Creation">
+
+<img src="Screenshots/SS4.3.png" alt="VM Creation">
+
+<img src="Screenshots/SS4.4.png" alt="VM Creation">
+
 
 # 4) NSG
 - Associated to "Subnet-PvtEndpoint"
@@ -25,6 +40,12 @@
 - Created Another Inbound Rule w Priority 4000, Denying Any "VNet" to Reach "Any" (Subnet-PvtEndpoint)
 - Created An Outbound Rule w Priority 4000, Denying "Any" (Subnet-PvtEndpoint) to Reach Any "VNet"
 - ("Subnet-PvtEndpoint" still Auto-Sends Response Packets to "Subnet-Resources", despite Deny Rule)
+
+<img src="Screenshots/SS5.png" alt="VM Creation">
+
+<img src="Screenshots/SS6.png" alt="VM Creation">
+
+<img src="Screenshots/SS7.png" alt="VM Creation">
 
 
 # 5) ARM Template
@@ -36,6 +57,12 @@
 - Removed Hardcoded GUID Block (Connection Link bw SA/PvtEndpoint, Component of PvtEndpoints) of Original SA "saproject2", from Template
 - (Upon Template Deployment, AZ Auto-Generated New GUID Block for New SA "saproject2armtest", as there's a New PvtEndpoint Connection)
 - Succeeded, Test RG Deleted
+
+<img src="Screenshots/SS8.png" alt="VM Creation">
+
+<img src="Screenshots/SS9.png" alt="VM Creation">
+
+<img src="Screenshots/SS10.png" alt="VM Creation">
 
 
 # 6) Test Connection
