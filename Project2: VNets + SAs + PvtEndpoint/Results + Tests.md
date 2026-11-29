@@ -70,7 +70,7 @@
 <img src="Screenshots/SS11 Test VM.png" alt="VM Creation">
 
 - In Cmd, Ran "nslookup saproject2.blob.core.windows.net"
-- Alias Redirected Req via Pvt DNS Zone, to Resolve SA's PubEndpoint to PvtEndpoint IP
+- Alias Redirected Req via Pvt DNS Zone, to Resolve SA's PubEndpoint to PvtEndpoint IP (10.0.1.4)
   <img src="Screenshots/SS12.png" alt="VM Creation">
 
 - In PwS, Ran "Test-NetConnection -ComputerName saproject2.blob.core.windows.net -Port 443"
