@@ -29,7 +29,11 @@
 - Exported a JSON Template of "RG-Project2"
 - Downloaded onto Local PC
 - Created a Test RG "RG-Project2-ARMTest" to deploy JSON Template In
-- Changed SA name as they are to be Globally Unique
+- Upon Template Deployment, Changed SA name as they are to be Globally Unique
 - Removed Hardcoded GUID of Original SA "saproject2", from Template
-- (During Template Deployment, AZ Auto-Generates New GUID for New SA "saproject2-armtest")
+- (Upon Template Deployment, AZ Auto-Generates New GUID for New SA "saproject2-armtest")
 - Succeeded, RG Deleted
+
+
+# 6) Test VM
+- Created a Test VM, Win11
