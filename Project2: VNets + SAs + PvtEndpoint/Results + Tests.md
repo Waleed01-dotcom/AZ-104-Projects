@@ -12,7 +12,7 @@
 # 3) Private Endpoint
 - Created one upon SA Creation, right under SA's Networking Blade, "PvtEndpointSA-Project"
 - Placed In East US (Doesn't have to be in same Region as SA)
-- Resides In "Subnet-PvtEndpoint" In East US, takes an IP from that Subnet's Address Space
+- Resides In "Subnet-PvtEndpoint" In East US, takes an IP (10.0.1.4) from that Subnet's Address Space
 - (Private Endpoints in a Region can only communicate w VNets in that Region)
 - (Pvt Endpoints in East US To Communicate w VNets in Another Region, we need Global VNet Peering)
 
@@ -33,8 +33,16 @@
 - Upon Template Deployment, Changed SA Name to "saproject2armtest", as they are to be Globally Unique
 - Removed Hardcoded GUID Block (Connection Link bw SA/PvtEndpoint, Component of PvtEndpoints) of Original SA "saproject2", from Template
 - (Upon Template Deployment, AZ Auto-Generated New GUID Block for New SA "saproject2armtest", as there's a New PvtEndpoint Connection)
-- Succeeded, RG Deleted
+- Succeeded, Test RG Deleted
 
 
-# 6) Test VM
+# 6) Test Connection
 - Created a Test VM, Win11
+- In Test VM's Cmd, Ran "nslookup saproject2.blob.core.windows.net"
+- Alias redirected Req via Pvt DNS Zone, to Resolve to PvtEndpoint IP
+-  
+- In PwS, Ran "Test-NetConnection -ComputerName saproject2.blob.core.windows.net -Port 443"
+- Results prove NSG Inbound Allow Rule Allows HTTPS Traffic from "Subnet-Resources" To "Subnet-PvtEndpoint"
+-
+- Ran "curl -i https://windows.net"
+- Proves Test VM in VNet-Project2 (Subnet-Resources), successfully Reached SA over PvtEndpoint
