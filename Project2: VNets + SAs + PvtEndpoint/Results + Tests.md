@@ -58,7 +58,7 @@
 - (Upon Template Deployment, AZ Auto-Generated New GUID Block for New SA "saproject2armtest", as there's a New PvtEndpoint Connection)
 - Succeeded, Test RG Deleted
 
-<img src="Screenshots/SS8.png" alt="VM Creation">
+<img src="Screenshots/SS8 ARM Template.png" alt="VM Creation">
 
 <img src="Screenshots/SS9.png" alt="VM Creation">
 
