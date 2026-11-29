@@ -31,7 +31,7 @@
 - Created a Test RG "RG-Project2-ARMTest" to deploy JSON Template In
 - (Re-Running a Template in Same RG, Updates Existing Resources, doesn't create Duplicates)
 - Upon Template Deployment, Changed SA Name to "saproject2armtest", as they are to be Globally Unique
-- Removed Hardcoded GUID Block (Connection Link bw SA/PvtEndpoint) of Original SA "saproject2", from Template
+- Removed Hardcoded GUID Block (Connection Link bw SA/PvtEndpoint, Component of PvtEndpoints) of Original SA "saproject2", from Template
 - (Upon Template Deployment, AZ Auto-Generated New GUID Block for New SA "saproject2armtest", as there's a New PvtEndpoint Connection)
 - Succeeded, RG Deleted
 
