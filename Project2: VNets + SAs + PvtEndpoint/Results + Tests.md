@@ -78,7 +78,7 @@
 <img src="Screenshots/SS13.png" alt="VM Creation">
 
 - In PwS, Ran "curl.exe -i https://saproject2.blob.core.windows.net"
-- "Curl" sends Anonymous Public (Unauthenticated) Reqs
+- ("Curl" sends Anonymous Public (Unauthenticated) Reqs)
 - Proves Test VM in VNet-Project2 (Subnet-Resources), successfully Reached SA over PvtEndpoint
 <img src="Screenshots/SS14.png" alt="VM Creation">
 
@@ -87,7 +87,7 @@
 <img src="Screenshots/SS15.png" alt="VM Creation">
 
 - In Cmd, Ran "curl -i https://saproject2.blob.core.windows.net"/?comp=list""
-- "Curl" sends Anonymous Public (Unauthenticated) Reqs
+- ("Curl" sends Anonymous Public (Unauthenticated) Reqs)
 - Authorization Error proves Req was Blocked at Network Firewall, as SA's Public Network Access is Disabled
 - Req Dropped before it could get to Authentication (Creds Check)
 <img src="Screenshots/SS16.png" alt="VM Creation">
