@@ -11,7 +11,12 @@
 - Set Severity Level
 - Alert Rule (Metric Rule) Name, "alert-vm-high-cpu"
 - Location (Region) is set to "Global" by default, cannot be Selected
+- Leave "Automatically Resolve Alerts" as Enabled
 - This Alert Rule (Metric Rule) "alert-vm-high-cpu", is attached to ActionGrp "ag-project3-alerts"
 -
-- Tested Metric Rule Trigger
-- 
+- Tested Metric Alert Rule Trigger
+- In VM PwS, Ran Cmd "1..2 | ForEach-Object { Start-Job -ScriptBlock { $result = 1; while ($true) { $result = [math]::Sqrt(999999) } } }"
+- This Cmd Starts 2 Background Jobs, 1 for Each of 2 vCPUs, Pushes CPU Usage to 100%
+- After 5-6 Min, Alert gets fired, Email Notif Received
+- To Stop Background Jobs, Ran Cmd "Get-Job | Stop-Job; Get-Job | Remove-Job"
+- As "Auto Resolve Alerts" was Enabled, 5 Min After Stopping Jobs, Another Notif Email is received stating "Alert was Resolved"
