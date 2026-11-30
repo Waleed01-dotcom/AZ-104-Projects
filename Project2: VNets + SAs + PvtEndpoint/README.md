@@ -9,6 +9,7 @@
 # 2) Storage Account with Public Access Disabled:
 - Create a SA, Disable all Public Network Access
 
+
 # 3) Private Endpoint:
 - Deploy a Private Endpoint that connects SA directly to VNet
 
