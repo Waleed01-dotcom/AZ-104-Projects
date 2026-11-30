@@ -1,16 +1,17 @@
 # 1) AZ Monitor Alert Rules:
-- Created "RG-Project3" w "VM-Project3"
-- Created an Alert Rule for "VM-Project3"
+- Created "RG-Project3" w "VM-Project3" in Region "Canada Central"
+- Created an Alert Rule for "VM-Project3", in VM's Blade
 - Set a Metric Condition of "Percentage CPU" > 50%
--
-- Created an ActionGroup, "ag-project3-alerts" (Disp Name, "Proj3Alert)
+- 
+- Created an ActionGroup under Same Blade, "ag-project3-alerts" (Disp Name, "Proj3Alert)
 - Set Notifs Type as Email, Notif Name "AdminEmail", send to my email
+- Location (Region) set to East US, doesn't have to be Same as VM/RG
 -
 - Set Alert Rule "Details"
 - Set Severity Level
 - Alert Rule (Metric Rule) Name, "alert-vm-high-cpu"
-- This Alert Rule (Metric Rule), is attached to ActionGrp "ag-project3-alerts"
-
-
-# 2) Log Analytics Workspace:
+- Location (Region) is set to "Global" by default, cannot be Selected
+- This Alert Rule (Metric Rule) "alert-vm-high-cpu", is attached to ActionGrp "ag-project3-alerts"
+-
+- Tested Metric Rule Trigger
 - 
