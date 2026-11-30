@@ -19,4 +19,9 @@
 - This Cmd Starts 2 Background Jobs, 1 for Each of 2 vCPUs, Pushes CPU Usage to 100%
 - After 5-6 Min, Alert gets fired, Email Notif Received
 - To Stop Background Jobs, Ran Cmd "Get-Job | Stop-Job; Get-Job | Remove-Job"
-- As "Auto Resolve Alerts" was Enabled, 5 Min After Stopping Jobs, Another Notif Email is received stating "Alert was Resolved"
+- 
+- As "Auto Resolve Alerts" was Enabled
+- 5 Min After Stopping Jobs, Another Notif Email is received stating "Alert was Resolved"
+
+
+# 2) Log Analytics Workspace:
