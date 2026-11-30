@@ -1,6 +1,6 @@
 # Project3: Monitoring + Backup
 
-<img width="1395" height="752" alt="image" src="https://github.com/user-attachments/assets/3b3b87ac-c4ad-45ca-8867-bc43ddefb2d2" />
+<img width="1419" height="736" alt="image" src="https://github.com/user-attachments/assets/dbe9b100-0d62-4d54-8e5e-3e5a523d0eae" />
 
 # 1) AZ Monitor Alert Rules:
 - Create a Metric Alert Rule, Triggers when VM CPU crosses Defined Threshold
