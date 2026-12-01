@@ -10,7 +10,7 @@
 
 # 2) Log Analytics Workspace:
 - Deploy a Log Analytics Workspace
-- Connect it to VM w Diagnostic Settings Enabled
+- Connect it to VM, send VM Logs to LAW
 - Write/Run a KQL Query to surface a Specific Operational Signal from Collected Logs
 - Config a Log Alert Rule (Query-Based Alerts)
 - Test Firing Log Alert Rule (Trigger Win Event Log & Verify Notif Email)
