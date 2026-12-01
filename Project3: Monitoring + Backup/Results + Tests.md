@@ -29,12 +29,14 @@
 - 
 - Created Data Collection Rule, "dcr-win-project3", Should be in Same Region as LAW
 - Via DCR, Connected "VM-Project3" (Resource) to "LAW-Project3" (Destination)
-- Select Data Source (Event Log Types, "Error", "Warning", "Info") that are Collected from Resource (VM)
+- Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") that are Collected from Resource (VM)
 - (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, from VM to LAW)
 -
-- Ran KQL Query in LAW
--  Event
-| where EventLog == "System"
-| where EventLevelName in ("Error", "Warning")
-| project TimeGenerated, Computer, Source, EventID, EventLevelName, RenderedDescription
-| order by TimeGenerated desc
+- Ran KQL Query in LAW's Blade, to get Event Logs for "Error", "Warning"
+- Confirmed that Logs are coming thru
+-
+- Created a Log Alert Rule under LAW's Blade, under "Monitoring, Alerts"
+- Select Signal "Custom Log Search"
+- For Seach Query, insert same one of "Error" & "Warning"
+- This Query Runs on Logs coming in from VM, Results returned by this Query Trigger the Alert to Fire
+- Action Tab, select same ActionsGrp "ag-project3-alerts"
