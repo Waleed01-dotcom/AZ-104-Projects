@@ -13,16 +13,17 @@
 - Alert Rule Name, "alert-vm-high-cpu"
 - Region set to "Global" By Def, Can't Change
 - Leave "Automatically Resolve Alerts" as Enabled
-- This Alert Rule (Metric Rule) "alert-vm-high-cpu", is attached to ActionGrp "ag-project3-alerts"
+- This Metric Alert Rule "alert-vm-high-cpu", is attached to ActionGrp "ag-project3-alerts"
 -
 - Tested Metric Alert Rule Trigger
 - In VM PwS, Ran Cmd "1..2 | ForEach-Object { Start-Job -ScriptBlock { $result = 1; while ($true) { $result = [math]::Sqrt(999999) } } }"
 - This Cmd Starts 2 Background Jobs, 1 for Each of 2 vCPUs, Pushes CPU Usage to 100%
-- After 5-6 Min, AZ Monitor Fires Email Notif Alert via AG
+- Metric Alert Rule is Fired
+- After 5-6 Min, AZ Monitor Fires AG's Email Notif Alert
 - To Stop Background Jobs, Ran Cmd "Get-Job | Stop-Job; Get-Job | Remove-Job"
 - 
 - As "Auto Resolve Alerts" was Enabled
-- 5 Min After Stopping Jobs, Another Notif Email is received stating "Alert was Resolved"
+- 5 Min After Stopping Jobs, Another Alert Notif Email is received, stating "Alert was Resolved"
 
 
 # 2) Log Analytics Workspace:
@@ -48,9 +49,11 @@
 - Details Tab, Region should be same as LAW
 - Select Severity Level
 - Type Log Alert Rule Name "alert-win-system-errors"
+- This Log Alert Rule "alert-win-system-errors", is attached to ActionGrp "ag-project3-alerts"
 -
 - Tested Log Alert Rule Trigger
 - In VM PwS, Ran Cmd "eventcreate /ID 999 /L SYSTEM /T ERROR /SO "Project3Test" /D "Testing Log Alert Rule""
 - With this Cmd, an Event999 Error Log Event from VM is sent to LAW
 - AZ Monitor Runs KQL Query in LAW, Error Log Event is detected (Count/Threshold Value 0 Exceeds)
-- AZ Monitor Fires Alert Notif Email via AG
+- Log Alert Rule is Fired
+- AZ Monitor Fires AG's Alert Notif Email
