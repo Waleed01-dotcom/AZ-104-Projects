@@ -33,4 +33,8 @@
 - (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, from VM to LAW)
 -
 - Ran KQL Query in LAW
--  
+-  Event
+| where EventLog == "System"
+| where EventLevelName in ("Error", "Warning")
+| project TimeGenerated, Computer, Source, EventID, EventLevelName, RenderedDescription
+| order by TimeGenerated desc
