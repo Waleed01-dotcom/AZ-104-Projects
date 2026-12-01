@@ -30,7 +30,7 @@
 - 
 - Created a DCR (Data Collection Rule), "dcr-win-project3", Should be in Same Region as LAW
 - Via DCR, Connected "VM-Project3" (Resource) to "LAW-Project3" (Destination)
-- Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") that are Collected from Resource (VM)
+- Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") Collected from Resource (VM)
 - (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, from VM to LAW)
 -
 - Ran KQL Query in LAW's Blade, to get Event Logs for "Error", "Warning"
@@ -42,13 +42,15 @@
 - For Search Query, insert Same Query of "Error" & "Warning"
 - This Query Runs On/Searches Thru Logs coming into LAW from VM
 - Results Returned by this Query, Trigger Alert Fire
-- Select "Measurement", Time-Intervals Query Runs On
+- Select "Measurement", "Aggregation Type" like "Count", Time-Intervals Query Runs On, like 5 Min
 - Select "Alert Logic", like Operator "Greater Than", Threshold Value "0"
-- Action Tab, select same ActionGrp "AG-Project3-Alerts"
+- Action Tab, select Same ActionGrp "AG-Project3-Alerts"
 - Details Tab, Region should be same as LAW
 - Select Severity Level
 - Type Log Alert Rule Name "alert-win-system-errors"
 -
 - Tested Log Alert Rule Trigger
 - In VM PwS, Ran Cmd "eventcreate /ID 999 /L SYSTEM /T ERROR /SO "Project3Test" /D "Testing Log Alert Rule""
-- With this Cmd,
+- With this Cmd, an Event999 Error Log Event from VM is sent to LAW
+- AZ Monitor Runs KQL Query in LAW, Error Log Event is detected (Count/Threshold Value 0 Exceeds)
+- AZ Monitor sends Alert Notif Email via AG
