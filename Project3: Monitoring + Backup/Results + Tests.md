@@ -25,3 +25,7 @@
 
 
 # 2) Log Analytics Workspace:
+- Created a LAW "LAW-Project3", in Same Region as VM "Canada Central", can be Diff Region
+- Created Data Collection Rule, "dcr-win-project3", Should be in Same Region as LAW
+- Connected LAW to "VM-Project3" via DCR
+- (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Logs from VM to LAW)
