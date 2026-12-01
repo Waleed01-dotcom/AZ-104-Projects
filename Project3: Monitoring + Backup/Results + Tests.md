@@ -23,7 +23,8 @@
 - To Stop Background Jobs, Ran Cmd "Get-Job | Stop-Job; Get-Job | Remove-Job"
 - 
 - As "Auto Resolve Alerts" was Enabled
-- 5 Min After Stopping Jobs, Another Alert Notif Email is received, stating "Alert was Resolved"
+- 5 Min After Stopping Jobs, Another Alert Notif Email Received, stating "Alert was Resolved"
+- Alert moved from "Fired" State to "Resolved" State
 
 
 # 2) Log Analytics Workspace:
@@ -57,3 +58,11 @@
 - AZ Monitor Runs KQL Query in LAW, Error Log Event is detected (Count/Threshold Value 0 Exceeds)
 - Log Alert Rule is Fired
 - AZ Monitor Fires AG's Alert Notif Email
+-
+- As "Auto Resolve Alerts" was Not Enabled
+- No "Resolved" Alert Email Notif is sent
+- Alert Remains in "Fired" State
+
+
+# 3) AZ Backup & Restore:
+- 
