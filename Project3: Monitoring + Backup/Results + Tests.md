@@ -1,16 +1,17 @@
 # 1) AZ Monitor Alert Rules:
 - Created "RG-Project3" w "VM-Project3" in Region "Canada Central"
-- Created an Alert Rule for "VM-Project3", in VM's Blade
+- Created a Metric Alert Rule for "VM-Project3", in VM's Blade
+- (Metric-Based Alerts, w Conditions as Metrics)
 - Set a Metric Condition of "Percentage CPU" > 50%
 - 
 - Created an ActionGroup under Same Blade, "ag-project3-alerts" (Disp Name, "Proj3Alert)
 - Set Notifs Type as Email, Notif Name "AdminEmail", send to my email
 - Location (Region) set to East US, doesn't have to be Same as VM/RG
 -
-- Set Alert Rule "Details"
+- Set Metric Alert Rule Creation "Details"
 - Set Severity Level
-- Alert Rule (Metric Rule) Name, "alert-vm-high-cpu"
-- Location (Region) is set to "Global" by default, cannot be Selected
+- Alert Rule Name, "alert-vm-high-cpu"
+- Region set to "Global" By Def, Can't Change
 - Leave "Automatically Resolve Alerts" as Enabled
 - This Alert Rule (Metric Rule) "alert-vm-high-cpu", is attached to ActionGrp "ag-project3-alerts"
 -
@@ -27,7 +28,7 @@
 # 2) Log Analytics Workspace:
 - Created a LAW "LAW-Project3", in Same Region as VM "Canada Central", can be Diff Region
 - 
-- Created Data Collection Rule, "dcr-win-project3", Should be in Same Region as LAW
+- Created a DCR (Data Collection Rule), "dcr-win-project3", Should be in Same Region as LAW
 - Via DCR, Connected "VM-Project3" (Resource) to "LAW-Project3" (Destination)
 - Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") that are Collected from Resource (VM)
 - (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, from VM to LAW)
@@ -36,7 +37,18 @@
 - Confirmed that Logs are coming thru
 -
 - Created a Log Alert Rule under LAW's Blade, under "Monitoring, Alerts"
-- Select Signal "Custom Log Search"
-- For Seach Query, insert same one of "Error" & "Warning"
-- This Query Runs on Logs coming in from VM, Results returned by this Query Trigger the Alert to Fire
-- Action Tab, select same ActionsGrp "ag-project3-alerts"
+- (Query-Based Alerts w Conditions as an Inserted Query)
+- Condition Tab, Select Signal "Custom Log Search"
+- For Search Query, insert Same Query of "Error" & "Warning"
+- This Query Runs On/Searches Thru Logs coming into LAW from VM
+- Results Returned by this Query, Trigger Alert Fire
+- Select "Measurement", Time-Intervals Query Runs On
+- Select "Alert Logic", like Operator "Greater Than", Threshold Value "0"
+- Action Tab, select same ActionGrp "AG-Project3-Alerts"
+- Details Tab, Region should be same as LAW
+- Select Severity Level
+- Type Log Alert Rule Name "alert-win-system-errors"
+-
+- Tested Log Alert Rule Trigger
+- In VM PwS, Ran Cmd "eventcreate /ID 999 /L SYSTEM /T ERROR /SO "Project3Test" /D "Testing Log Alert Rule""
+- With this Cmd,
