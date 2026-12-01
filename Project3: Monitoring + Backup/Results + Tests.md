@@ -18,7 +18,7 @@
 - Tested Metric Alert Rule Trigger
 - In VM PwS, Ran Cmd "1..2 | ForEach-Object { Start-Job -ScriptBlock { $result = 1; while ($true) { $result = [math]::Sqrt(999999) } } }"
 - This Cmd Starts 2 Background Jobs, 1 for Each of 2 vCPUs, Pushes CPU Usage to 100%
-- After 5-6 Min, Alert gets fired, Email Notif Received
+- After 5-6 Min, AZ Monitor Fires Email Notif Alert via AG
 - To Stop Background Jobs, Ran Cmd "Get-Job | Stop-Job; Get-Job | Remove-Job"
 - 
 - As "Auto Resolve Alerts" was Enabled
@@ -53,4 +53,4 @@
 - In VM PwS, Ran Cmd "eventcreate /ID 999 /L SYSTEM /T ERROR /SO "Project3Test" /D "Testing Log Alert Rule""
 - With this Cmd, an Event999 Error Log Event from VM is sent to LAW
 - AZ Monitor Runs KQL Query in LAW, Error Log Event is detected (Count/Threshold Value 0 Exceeds)
-- AZ Monitor sends Alert Notif Email via AG
+- AZ Monitor Fires Alert Notif Email via AG
