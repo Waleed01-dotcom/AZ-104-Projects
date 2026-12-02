@@ -3,28 +3,44 @@
 - Created a Metric Alert Rule for "VM-Project3", in VM's Blade
 - (Metric-Based Alerts, w Conditions as Metrics)
 - Set a Metric Condition of "Percentage CPU" > 50%
-- 
+  
+<img src="Screenshots/P1 SS1.png" alt="VM Creation">
+
 - Created an ActionGroup under Same Blade, "ag-project3-alerts" (Disp Name, "Proj3Alert)
 - Set Notifs Type as Email, Notif Name "AdminEmail", send to my email
 - Location (Region) set to East US, doesn't have to be Same as VM/RG
--
+
+<img src="Screenshots/P1 SS2.png" alt="VM Creation">
+
 - Set Metric Alert Rule Creation "Details"
 - Set Severity Level
 - Alert Rule Name, "alert-vm-high-cpu"
 - Region set to "Global" By Def, Can't Change
 - Leave "Automatically Resolve Alerts" as Enabled
 - This Metric Alert Rule "alert-vm-high-cpu", is attached to ActionGrp "ag-project3-alerts"
--
+
+<img src="Screenshots/P1 SS3.png" alt="VM Creation">
+
 - Tested Metric Alert Rule Trigger
 - In VM PwS, Ran Cmd "1..2 | ForEach-Object { Start-Job -ScriptBlock { $result = 1; while ($true) { $result = [math]::Sqrt(999999) } } }"
 - This Cmd Starts 2 Background Jobs, 1 for Each of 2 vCPUs, Pushes CPU Usage to 100%
 - Metric Alert Rule is Fired
 - After 5-6 Min, AZ Monitor Fires AG's Email Notif Alert
 - To Stop Background Jobs, Ran Cmd "Get-Job | Stop-Job; Get-Job | Remove-Job"
-- 
+
+<img src="Screenshots/P1 SS5.png" alt="VM Creation">
+
+<img src="Screenshots/P1 SS7.png" alt="VM Creation">
+
+<img src="Screenshots/P1 SS6.png" alt="VM Creation">
+
 - As "Auto Resolve Alerts" was Enabled
 - 5 Min After Stopping Jobs, Another Alert Notif Email Received, stating "Alert was Resolved"
 - Alert moved from "Fired" State to "Resolved" State
+
+<img src="Screenshots/P1 SS8.png" alt="VM Creation">
+
+<img src="Screenshots/P1 SS9.png" alt="VM Creation">
 
 
 # 2) Log Analytics Workspace:
@@ -76,7 +92,6 @@
 - To Initiate a Test Restore (Restore VM Disks) from Recovery Point
 - Created a Staging SA, should be in Same Region as RSV (Canada Central)
 - (Staging SA is Required Upon Restoring VM Disks/Creating New VM - To Temporarily Copy Raw VHD Data/Deployment Metadata, into a SA Container, while Rebuilding VM Disk from Recovery Point)
--
 - Initiated a Test Restore
 - Chose Same RG as VM/RSV (RG-Project3) for Rebuilt/Restored Disk to be Stored in, as a Standalone Managed Disk
 - No matter which RG was Selected, Standalone Disk will be Restored To/Placed In VM/RSV Region (Unless CRR Enabled, Requires GRS RSV as Uses Region Pairs, Only works at Vault-Tier, Also Allows Using Staging SA from Pair Region) 
