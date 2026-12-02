@@ -108,16 +108,32 @@
 - Created an RSV, "rsv-project3"
 - Should be in Same Region (Canada Central) as VM that is to be BackedUp
 - GRS By Def
--
+
+<img src="Screenshots/P3 SS1.png" alt="VM Creation">
+
 - Under RSV Blade, Config'd a Backup (Settings), Via Default Backup Policy (Once a day Backup)
 - Generated a Manual Backup/Recovery Point via "Backup Now", as a First Full Shot BackUp, Takes up to 45Min to Complete
 - (Subsequent Backups Afterwards are Incremental Recovery Points, Completing Much Faster)
--
+
+<img src="Screenshots/P3 SS3.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS5.png" alt="VM Creation">
+
 - To Initiate a Test Restore (Restore VM Disks) from Recovery Point
 - Created a Staging SA, should be in Same Region as RSV (Canada Central)
 - (Staging SA is Required Upon Restoring VM Disks/Creating New VM - To Temporarily Copy Raw VHD Data/Deployment Metadata, into a SA Container, while Rebuilding VM Disk from Recovery Point)
+
+<img src="Screenshots/P3 SS1.3.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS1.2.png" alt="VM Creation">
+
 - Initiated a Test Restore
 - Chose Same RG as VM/RSV (RG-Project3) for Rebuilt/Restored Disk to be Stored in, as a Standalone Managed Disk
-- No matter which RG was Selected, Standalone Disk will be Restored To/Placed In VM/RSV Region (Unless CRR Enabled, Requires GRS RSV as Uses Region Pairs, Only works at Vault-Tier, Also Allows Using Staging SA from Pair Region) 
+- No matter which RG Selected, Standalone Disk will be Restored To (Placed In) VM/RSV Region
+(Unless CRR Enabled, Requires GRS RSV as Uses Region Pairs, Only works at Vault-Tier, Also Allows Using Staging SA from Pair Region) 
 - Test Restore Completed in 1Min as Disk Restore was Initiated within Snapshot Tier's 2-Day Window, to Restore to Same Region as VM/RSV (Canada Central)
 - (After 2-Day Window, Vault-Standard Tier is used, Taking Up To 20Min to Rebuild/Download Disk from RSV, to Restore to VM/RSV Region Canada Central)
+
+<img src="Screenshots/P3 SS4.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS6.png" alt="VM Creation">
