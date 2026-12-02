@@ -45,15 +45,29 @@
 
 # 2) Log Analytics Workspace:
 - Created a LAW "LAW-Project3", in Same Region as VM "Canada Central", can be Diff Region
-- 
+
+<img src="Screenshots/P2 SS1.png" alt="VM Creation">
+
 - Created a DCR (Data Collection Rule), "dcr-win-project3", Should be in Same Region as LAW
 - Via DCR, Connected "VM-Project3" (Resource) to "LAW-Project3" (Destination)
 - Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") Collected from Resource (VM)
 - (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, from VM to LAW)
--
+
+<img src="Screenshots/P2 SS2 DCR.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS3.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS3.2.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS4.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS5.png" alt="VM Creation">
+
 - Ran KQL Query in LAW's Blade, to get Event Logs for "Error", "Warning"
 - Confirmed that Logs are coming thru
--
+
+<img src="Screenshots/P2 SS6 KQL Query.png" alt="VM Creation">
+
 - Created a Log Alert Rule under LAW's Blade, under "Monitoring, Alerts"
 - (Query-Based Alerts w Conditions as an Inserted Query)
 - Condition Tab, Select Signal "Custom Log Search"
@@ -67,17 +81,27 @@
 - Select Severity Level
 - Type Log Alert Rule Name "alert-win-system-errors"
 - This Log Alert Rule "alert-win-system-errors", is attached to ActionGrp "ag-project3-alerts"
--
+
+<img src="Screenshots/P2 SS7 Log Alert Rule.png" alt="VM Creation">
+
 - Tested Log Alert Rule Trigger
 - In VM PwS, Ran Cmd "eventcreate /ID 999 /L SYSTEM /T ERROR /SO "Project3Test" /D "Testing Log Alert Rule""
 - With this Cmd, an Event999 Error Log Event from VM is sent to LAW
 - AZ Monitor Runs KQL Query in LAW, Error Log Event is detected (Count/Threshold Value 0 Exceeds)
 - Log Alert Rule is Fired
 - AZ Monitor Fires AG's Alert Notif Email
--
+
+<img src="Screenshots/P2 SS8 Log Alert Rule Test.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS9.png" alt="VM Creation">
+
+<img src="Screenshots/P2 SS10.png" alt="VM Creation">
+
 - As "Auto Resolve Alerts" was Not Enabled
 - No "Resolved" Alert Email Notif is sent
 - Alert Remains in "Fired" State
+ 
+<img src="Screenshots/P2 SS11.png" alt="VM Creation">
 
 
 # 3) AZ Backup & Restore:
