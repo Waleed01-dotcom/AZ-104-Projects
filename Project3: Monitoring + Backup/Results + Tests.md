@@ -130,10 +130,10 @@
 
 - Initiated a Test Restore
 - Chose Same RG as VM/RSV (RG-Project3) for Rebuilt/Restored Disk to be Stored in, as a Standalone Managed Disk
-- No matter which RG Selected, Standalone Disk will be Restored To (Placed In) VM/RSV Region
-(Unless CRR Enabled, Requires GRS RSV as Uses Region Pairs, Only works at Vault-Tier, Also Allows Using Staging SA from Pair Region) 
+- No matter which RG Selected, Standalone Disk will be Restored To (Placed In) VM/RSV Region (Canada East)
+- (Unless CRR Enabled, Requires GRS RSV as Uses Region Pairs, Only works at Vault-Tier, Also Allows Using Staging SA from Pair Region) 
 - Test Restore Completed in 1Min as Disk Restore was Initiated within Snapshot Tier's 2-Day Window, to Restore to Same Region as VM/RSV (Canada Central)
-- (After 2-Day Window, Vault-Standard Tier is used, Taking Up To 20Min to Rebuild/Download Disk from RSV, to Restore to VM/RSV Region Canada Central)
+- (After 2-Day Window, Vault-Standard Tier is used, Taking Up To 20Min to Rebuild/Download Disk from RSV, to Restore to VM/RSV Region or CRR Pair Region)
 
 <img src="Screenshots/P3 SS4.png" alt="VM Creation">
 
