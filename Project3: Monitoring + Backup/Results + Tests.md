@@ -121,7 +121,8 @@
 
 - To Initiate a Test Restore (Restore VM Disks) from Recovery Point
 - Created a Staging SA, should be in Same Region as RSV (Canada Central)
-- (Staging SA is Required Upon Restoring VM Disks/Creating New VM - To Temporarily Copy Raw VHD Data/Deployment Metadata, into a SA Container, while Rebuilding VM Disk from Recovery Point)
+- (Staging SA is Required Upon Restoring VM Disks/Creating New VM from Recovery Point)
+- (Raw VHD Data/Deployment Metadata, is Temporarily Copied into Staging SA Container, while Rebuilding VM Disks from Recovery Point)
 
 <img src="Screenshots/P3 SS1.3.png" alt="VM Creation">
 
