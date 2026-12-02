@@ -117,7 +117,7 @@
 
 <img src="Screenshots/P3 SS3.png" alt="VM Creation">
 
-<img src="Screenshots/P2 SS5.png" alt="VM Creation">
+<img src="Screenshots/P3 SS5.png" alt="VM Creation">
 
 - To Initiate a Test Restore (Restore VM Disks) from Recovery Point
 - Created a Staging SA, should be in Same Region as RSV (Canada Central)
@@ -125,7 +125,7 @@
 
 <img src="Screenshots/P3 SS1.3.png" alt="VM Creation">
 
-<img src="Screenshots/P2 SS1.2.png" alt="VM Creation">
+<img src="Screenshots/P3 SS1.2.png" alt="VM Creation">
 
 - Initiated a Test Restore
 - Chose Same RG as VM/RSV (RG-Project3) for Rebuilt/Restored Disk to be Stored in, as a Standalone Managed Disk
