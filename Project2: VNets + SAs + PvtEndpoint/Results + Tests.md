@@ -91,3 +91,6 @@
 - Authorization Error proves Req was Blocked at Network Firewall, as SA's Public Network Access is Disabled
 - Req Dropped before it could get to Authentication (Creds Check)
 <img src="Screenshots/SS16.png" alt="VM Creation">
+
+<img src="Screenshots/SS17 End.png" alt="VM Creation">
+(Everything in East US, Except Pvt DNS Zone Global)
