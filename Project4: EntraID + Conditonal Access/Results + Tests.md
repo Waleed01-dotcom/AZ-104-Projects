@@ -11,3 +11,7 @@
 - B) "SG-AccessReview" to Test Periodic Access Review
 - Users in this SG will be Evaluated by Access Review, to then be Approved/Denied by "Reviewer"
 - Added "ASmith" & "BJones" to SG
+
+
+# 2) Conditional Access Policy:
+-
