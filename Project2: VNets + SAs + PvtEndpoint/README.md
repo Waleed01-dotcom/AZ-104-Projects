@@ -20,8 +20,7 @@
 
 # 5) ARM Template:
 - Export or write an ARM template to Automate Redeployment of this Entire Environment
-
-
-# 6) Verification:
 - IaC: Practice Redeploying this Setup via ARM Template
-- Test Connectivity: Confirm that a VM in VNet's "Subnet-Resources" can reach SA's Pvt Endpoint in "Subnet-PvtEndpoint", while a VM outside the VNet is blocked from Reaching SA PvtEndpoint
+
+# 6) Test Connection:
+- Confirm that a VM in VNet's "Subnet-Resources" can reach SA's Pvt Endpoint in "Subnet-PvtEndpoint", while a VM outside the VNet is blocked from Reaching SA PvtEndpoint
