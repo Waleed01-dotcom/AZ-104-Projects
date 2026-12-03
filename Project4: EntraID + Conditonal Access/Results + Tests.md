@@ -5,9 +5,9 @@
 - (Global Admin (StephMac@AZ104Projects.onmicrosoft.com) Already has a P2 License Assigned, out of 25 Total Trial Licenses)
 -
 - In Entra Portal, Created 2 SGs
-- A) "SG-Enforce-MFA" to Test CA
-- Users in this SG will have CA applied to them
-- Added "ASmith"
+- A) "SG-EnforceCA-MFA" to Test CA Policy
+- Users in this SG will have CA Applied
+- Added "ASmith" to SG (To Test CA Behaviour Diff bw "Asmith" & "BJones")
 - B) "SG-AccessReview" to Test Access Review
-- Users in this SG will be Evaluated by Access Review
-- Added "ASmith" & "BJones"
+- Users in this SG will be Evaluated by Access Review, to be Approved/Denied by "Reviewer"
+- Added "ASmith" & "BJones" to SG
