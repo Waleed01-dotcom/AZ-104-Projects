@@ -1,1 +1,13 @@
 # 1) Entra ID Users and Groups:
+- In Entra Portal, Created 2 Test Users
+- "ASmith@AZ104Projects.onmicrosoft.com" & "BJones@AZ104Projects.onmicrosoft.com"
+- In M365 Admin Portal, Assigned Each an Entra P2 License
+- (Global Admin already has a P2 License Assigned, out of 25 Total Trial Licenses)
+-
+- In Entra Portal, Created 2 SGs
+- A) "SG-Enforce-MFA" to Test CA
+- Users in this SG will have CA applied to them
+- Added "ASmith"
+- B) "SG-AccessReview" to Test Access Review
+- Users in this SG will be Evaluated by Access Review
+- Added "ASmith" & "BJones"
