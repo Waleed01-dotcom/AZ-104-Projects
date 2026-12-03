@@ -139,5 +139,8 @@
 
 <img src="Screenshots/P3 SS6.png" alt="VM Creation">
 
+
+# 4) End/Delete Resources
+
 <img src="Screenshots/P3 SS7 End.png" alt="VM Creation">
-(Majority Resources in Canada Central)
+- Majority of Resources in Canada Central
