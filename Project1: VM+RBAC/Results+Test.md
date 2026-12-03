@@ -77,5 +77,8 @@
 
   <img src="Screenshots/SS16.png" alt="VM Creation">
 
+
+# 6) End/Delete Resources
+
   <img src="Screenshots/SS17 End.png" alt="VM Creation">
-  (Everything in East US)
+  - Everything in East US
