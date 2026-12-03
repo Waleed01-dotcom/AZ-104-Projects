@@ -19,4 +19,4 @@
 
 
 # 5) Sign-In Log Review:
-- Inspect the sign-in logs to identify and track a specific authentication even
+- Inspect the sign-in logs to identify and track a specific authentication event
