@@ -2,7 +2,7 @@
 - In Entra Portal, Created 2 Test Users
 - "ASmith@AZ104Projects.onmicrosoft.com" & "BJones@AZ104Projects.onmicrosoft.com"
 - In M365 Admin Portal, Assigned Each an Entra P2 License
-- (Global Admin already has a P2 License Assigned, out of 25 Total Trial Licenses)
+- (Global Admin (StephMac@AZ104Projects.onmicrosoft.com) Already has a P2 License Assigned, out of 25 Total Trial Licenses)
 -
 - In Entra Portal, Created 2 SGs
 - A) "SG-Enforce-MFA" to Test CA
