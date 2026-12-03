@@ -78,5 +78,4 @@
   <img src="Screenshots/SS16.png" alt="VM Creation">
 
   <img src="Screenshots/SS17 End.png" alt="VM Creation">
-
   (Everything in East US)
