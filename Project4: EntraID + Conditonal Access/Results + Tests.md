@@ -30,9 +30,9 @@
 - 
 
 # 2B) Testing CA Policy
-- Logged into "MS Login" Portal w "ASmith", Who's a Part of "SG-EnforceCA-MFA", CA Policy Applied Successfully
+- Logged into "MS Login" Portal w "ASmith@AZ104Projects.onmicrosoft.com", Who's a Part of "SG-EnforceCA-MFA", CA Policy Applied Successfully
 - 
-- Logged into "MS Login" Portal w "BJones", Who's Not a Part of "SG-Enforce-MFA", CA Policy Didn't Apply
+- Logged into "MS Login" Portal w "BJones@AZ104Projects.onmicrosoft.com", Who's Not a Part of "SG-Enforce-MFA", CA Policy Didn't Apply
 
 
-# 3) 
+# 3) Privileged Identity Management (PIM):
