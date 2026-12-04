@@ -21,10 +21,12 @@
 - CA Policy Name "CA-RequireMFA"
 - Under "Assignments", "Users", Select "Users & Grps" to Apply Policy to, Under "Include", Select "Users/Grps", then "SG-EnforceCA-MFA"
 - (For "Exclude", Select Global Admin Account As a Best-Practice, so Admin Doesn't Accidentally get Locked Out of Entra Admin Portal)
-- Under "Target Resources", Select "Resources (Formerly Cloud Apps)" to Apply Policy to, Under "Include", "Select Resources", then "Microsoft Admin Portal"
-- (Microsoft Admin Portals, Applies this CA Policy to Entra Admin Center, M365 Admin Portals in a Standalone Entra Tenant without AZ Sub)
+- Under "Target Resources", Select "Resources (Formerly Cloud Apps)" to Apply Policy at that Level, Under "Include", Select "All Resources (Formerly All Cloud Apps" 
+- ("All Resources (Formerly All Cloud Apps)", Applies this CA Policy at Level of All MS Cloud Apps/Portals)
+- (Testing Done on End-User Portals, as Admin Portals have an MS Default MFA Enforcement)
 - Under "Access Controls", Select "Grant Access", then "Require Multifactor Authentication"
-- (This will Prompt "SG-EnforceCA-MFA" Users to Setup MFA before Granting Access, "Block Access" will just Block for this SG Users)
--
+- (This will Prompt "SG-EnforceCA-MFA" Users to Setup MFA before They're Granted Access, "Block Access" will just Block for this SG Users)
+- (As CA Policy Only Applies to "SG-EnforceCA-MFA", Users Outside of that SG, Won't be Enforced/Prompted for MFA)
+- 
 - Testing CA Policy
 - 
