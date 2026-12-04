@@ -41,4 +41,9 @@
 -
 - Assigned "ASmith" PIM Role as an Eligible Assignment
 -
-- Tested PIM Role Assignment, by logging in as "ASmith" into Entra
+- Tested PIM Role Assignment
+- Logged in as "ASmith" into Entra, under PIM Quickstart, My Roles
+- Activated "Helpdesk Admin" Role, Provided a Justification Reason
+- Used Global Admin Account to Approve Role Activation Req
+- "Asmith" Now sees Role as Active
+- (Role Expires in 2 Hrs, can be Removed Manually as well via "ASmith" or Global Admin Console
