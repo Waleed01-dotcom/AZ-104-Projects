@@ -94,6 +94,5 @@
 
 
 # 7) End/Delete Resources
-
-<img src="Screenshots/SS17 End.png" alt="VM Creation">
 - Everything in East US, Except Pvt DNS Zone in Global
+<img src="Screenshots/SS17 End.png" alt="VM Creation">
