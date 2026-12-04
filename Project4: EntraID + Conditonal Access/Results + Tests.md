@@ -13,7 +13,7 @@
 - Added "ASmith" & "BJones" to SG
 
 
-# 2A) Conditional Access Policy:
+# 2) Conditional Access Policy:
 - PreReq of CA Policies
 - Disable Security Defaults, under Entra "Overview" Page, in "Properties"
 - 
@@ -28,12 +28,17 @@
 - (This will Prompt "SG-EnforceCA-MFA" Users to Setup MFA before They're Granted Access, "Block Access" will just Block for this SG Users)
 - (As CA Policy Only Applies to "SG-EnforceCA-MFA", Users like Bob Outside of SG, Won't be Enforced/Prompted for MFA)
 - 
-
-# 2B) Testing CA Policy
 - Logged into "MS Login" Portal w "ASmith@AZ104Projects.onmicrosoft.com", Who's a Part of "SG-EnforceCA-MFA", CA Policy Applied Successfully
-- 
 - Logged into "MS Login" Portal w "BJones@AZ104Projects.onmicrosoft.com", Who's Not a Part of "SG-Enforce-MFA", CA Policy Didn't Apply
 
 
 # 3) Privileged Identity Management (PIM):
-- 
+- In Entra Portal, under PIM Blade, MS Entra Roles, Roles
+- Searched for & Selected a Low-Risk Test Role, "Helpdesk Admin"
+- Under its Role Settings, "Activation" Settings, Set Duration to 2 Hrs
+- "Require Approval to Activate", Select Global Admin (Steph Mac) as Approver
+- "Require Justification on Activation" Enabled
+-
+- Assigned "ASmith" PIM Role as an Eligible Assignment
+-
+- Tested PIM Role Assignment, by logging in as "ASmith" into Entra
