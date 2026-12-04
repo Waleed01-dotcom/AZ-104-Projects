@@ -13,7 +13,7 @@
 - Added "ASmith" & "BJones" to SG
 
 
-# 2) Conditional Access Policy:
+# 2A) Conditional Access Policy:
 - PreReq of CA Policies
 - Disable Security Defaults, under Entra "Overview" Page, in "Properties"
 - 
@@ -26,7 +26,13 @@
 - (Testing Done on End-User Portals, as Admin Portals have an MS Default MFA Enforcement)
 - Under "Access Controls", Select "Grant Access", then "Require Multifactor Authentication"
 - (This will Prompt "SG-EnforceCA-MFA" Users to Setup MFA before They're Granted Access, "Block Access" will just Block for this SG Users)
-- (As CA Policy Only Applies to "SG-EnforceCA-MFA", Users Outside of that SG, Won't be Enforced/Prompted for MFA)
+- (As CA Policy Only Applies to "SG-EnforceCA-MFA", Users like Bob Outside of SG, Won't be Enforced/Prompted for MFA)
 - 
-- Testing CA Policy
+
+# 2B) Testing CA Policy
+- Logged into "MS Login" Portal w "ASmith", Who's a Part of "SG-EnforceCA-MFA", CA Policy Applied Successfully
 - 
+- Logged into "MS Login" Portal w "BJones", Who's Not a Part of "SG-Enforce-MFA", CA Policy Didn't Apply
+
+
+# 3) 
