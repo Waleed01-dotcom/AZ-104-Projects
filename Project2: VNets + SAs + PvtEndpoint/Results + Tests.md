@@ -81,7 +81,7 @@
 - ("Curl" sends Anonymous Public (Unauthenticated) Reqs)
 - Proves Test VM in VNet-Project2 (Subnet-Resources), successfully Reached SA over PvtEndpoint
 - (Storage Explorer/AZ Portal can then be used inside VM, to Access/Mng SA)
-- (Any User/Even Sub Owner, Logging into Storage Explorer/AZ Portal w Entra Account, Will Need Assigned an Explicit Data-Plane RBAC Role for that SA, to View/Mng it)
+- (Any User/Even Sub Owner, Logging into Storage Explorer/AZ Portal w Entra Account, Will Need Assigned Data-Plane RBAC Role for that SA, to Access/Mng Data Inside)
 - (Unless they bypass Entra ID/RBAC via SA's Access Key/SAS Token)
 <img src="Screenshots/SS14.png" alt="VM Creation">
 
