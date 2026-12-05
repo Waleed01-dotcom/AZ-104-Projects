@@ -47,7 +47,7 @@
 - Activated "Helpdesk Admin" Role, Provided a Justification Reason
 - Used Global Admin Account to Approve Role Activation Req
 - "Asmith" Now sees Role as Active
-- (Role Expires in 2 Hrs, can be Removed Manually as well via "ASmith" or Global Admin Console
+- (Role Expires in 2 Hrs (JIT), can be Removed Manually as well via "ASmith" or Global Admin Console)
 
 
 # 4) Access Review:
