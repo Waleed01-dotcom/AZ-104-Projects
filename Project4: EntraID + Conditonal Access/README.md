@@ -1,6 +1,6 @@
 # Project4: EntraID + Conditonal Access
 
-<img width="1419" height="736" alt="image" src="https://github.com/user-attachments/assets/ceb0218e-dae5-4b33-b00d-bc4099278ed4" />
+<img width="1455" height="736" alt="image" src="https://github.com/user-attachments/assets/b93a66f1-23d0-46b3-9651-fcf26d4fa713" />
 
 # 1) Entra ID Users and Groups:
 - Set up an Azure Entra ID tenant containing multiple users and groups
