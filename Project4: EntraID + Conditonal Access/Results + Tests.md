@@ -51,7 +51,7 @@
 <img src="Screenshots/P2 SS8.png" alt="VM Creation">
 
 
-# 3) Privileged Identity Management (PIM):
+# 3) Priviledged Identity Management (PIM):
 - In Entra Portal, under PIM Blade, MS Entra Roles, Roles
 - Searched for & Selected a Low-Risk Test Role, "Helpdesk Admin"
 - Under its Role Settings, "Activation" Settings, Set Duration to 2 Hrs
