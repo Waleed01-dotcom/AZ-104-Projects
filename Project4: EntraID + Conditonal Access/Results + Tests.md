@@ -47,3 +47,21 @@
 - Used Global Admin Account to Approve Role Activation Req
 - "Asmith" Now sees Role as Active
 - (Role Expires in 2 Hrs, can be Removed Manually as well via "ASmith" or Global Admin Console
+
+
+# 4) Access Review:
+- Under "Identity Governance", Created a Periodic Access Review, "ARWeekly-SG-AccessReview"
+- Under Review Type, Select "SG-AccessReview" that's to be Reviewed
+- Under Reviews, Select Reviewer (Steph Mac), Specify Review Recurrence, Start/End Date
+- Under Settings, Enable "Auto-Apply Results to Resource" (This makes Entra Auto-Remove Denied Users from "SG-AccessReview", After Access Review Completes)
+- For "If Reviewers don't Respond", Select "Remove Access" (System Reviews Users that Reviewer hasn't Reviewed, and Denies them, which get Auto-Removed from SG as that was Enabled)
+-
+- Testing Access Review
+- Login as Same Global Adminm into MS "My Access" Portal
+- Approved "ASmith", Denied "BJones"
+- Back in Entra Portal, Stopped AR, Completion Auto-Triggered
+- Results Auto-Applied to "SG-AccessReview" as "BJones" has been Removed
+
+
+# 5) Sign-In Log Review:
+- 
