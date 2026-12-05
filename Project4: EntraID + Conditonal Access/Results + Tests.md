@@ -23,13 +23,14 @@
 - (For "Exclude", Select Global Admin Account As a Best-Practice, so Admin Doesn't Accidentally get Locked Out of Entra Admin Portal)
 - Under "Target Resources", Select "Resources (Formerly Cloud Apps)" to Apply Policy at that Level, Under "Include", Select "All Resources (Formerly All Cloud Apps" 
 - ("All Resources (Formerly All Cloud Apps)", Applies this CA Policy at Level of All MS Cloud Apps/Portals)
-- (Testing Done on End-User Portals, as Admin Portals have an MS Default MFA Enforcement)
 - Under "Access Controls", Select "Grant Access", then "Require Multifactor Authentication"
 - (This will Prompt "SG-EnforceCA-MFA" Users to Setup MFA before They're Granted Access, "Block Access" will just Block for this SG Users)
 - (As CA Policy Only Applies to "SG-EnforceCA-MFA", Users like Bob Outside of SG, Won't be Enforced/Prompted for MFA)
-- 
-- Logged into "MS Login" Portal w "ASmith@AZ104Projects.onmicrosoft.com", Who's a Part of "SG-EnforceCA-MFA", CA Policy Applied Successfully
-- Logged into "MS Login" Portal w "BJones@AZ104Projects.onmicrosoft.com", Who's Not a Part of "SG-Enforce-MFA", CA Policy Didn't Apply
+-
+- Testing Done on MS End-User Portals, as MS Admin Portals have a Default MFA Enforcement Policy
+- Logged into "MS Login" Portal w "ASmith@AZ104Projects.onmicrosoft.com", Who's a Part of "SG-EnforceCA-MFA", CA Policy Applied Successfully, Showing MFA Authentication in Logs
+- Logged into "MS Login" Portal w "BJones@AZ104Projects.onmicrosoft.com", Who's Not a Part of "SG-Enforce-MFA", CA Policy Didn't Apply, Showing Single-Factor Authentication in Logs
+- (Sign-In Logs Shown in Part 6 Below)
 
 
 # 3) Privileged Identity Management (PIM):
@@ -50,7 +51,7 @@
 
 
 # 4) Access Review:
-- Under "Identity Governance", Created a Periodic Access Review, "ARWeekly-SG-AccessReview"
+- Under "Identity Governance", Created a New Periodic Access Review, "ARWeekly-SG-AccessReview"
 - Under Review Type, Select "SG-AccessReview" that's to be Reviewed
 - Under Reviews, Select Reviewer (Steph Mac), Specify Review Recurrence, Start/End Date
 - Under Settings, Enable "Auto-Apply Results to Resource" (This makes Entra Auto-Remove Denied Users from "SG-AccessReview", After Access Review Completes)
@@ -64,4 +65,4 @@
 
 
 # 5) Sign-In Log Review:
-- 
+- Sign-In Logs of "ASmith" & "BJones"
