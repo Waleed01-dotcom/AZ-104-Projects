@@ -57,7 +57,7 @@
 - Under its Role Settings, "Activation" Settings, Set Duration to 2 Hrs
 - "Require Approval to Activate", Select Global Admin (Steph Mac) as Approver
 - "Require Justification on Activation" Enabled
-<img src="Screenshots/P3 SS1.png" alt="VM Creation">
+<img src="Screenshots/P3 SS1 PIM.png" alt="VM Creation">
 
 - Assigned "ASmith" PIM Role as an Eligible Assignment
 <img src="Screenshots/P3 SS2.png" alt="VM Creation">
