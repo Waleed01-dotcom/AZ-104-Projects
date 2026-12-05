@@ -3,7 +3,9 @@
 - "ASmith@AZ104Projects.onmicrosoft.com" & "BJones@AZ104Projects.onmicrosoft.com"
 - In M365 Admin Portal, Assigned Each an Entra P2 License
 - (Global Admin (StephMac@AZ104Projects.onmicrosoft.com) Already has a P2 License Assigned, out of 25 Total Trial Licenses)
--
+
+<img src="Screenshots/P1 SS1.png" alt="VM Creation">
+
 - In Entra Portal, Created 2 SGs
 - A) "SG-EnforceCA-MFA", to Test CA Policy Behaviour Diff bw "ASmith" & "BJones"
 - Users in this SG will have CA Applied
