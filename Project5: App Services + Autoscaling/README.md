@@ -15,8 +15,8 @@
 
 
 # 4) Autoscaling Rule:
-Configure an autoscaling rule that adds instances when CPU exceeds a threshold and removes them when it drops below another
-A scheduled autoscaling rule, such as scaling for weekday morning spikes
+- Configure an autoscaling rule that adds instances when CPU exceeds a threshold and removes them when it drops below another
+- A scheduled autoscaling rule, such as scaling for weekday morning spikes
 
 
 # 5) Backup Configuration:
