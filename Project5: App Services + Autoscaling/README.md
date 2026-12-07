@@ -10,11 +10,12 @@
 
 
 # 3) Slot Swap:
-- Perform a swap operation between the staging and production slots to demonstrate a zero-downtime deployment (and observe which settings swap versus which stay slot-specific)
+- Perform a swap operation between the staging and production slots to demonstrate a zero-downtime deployment (and observe which settings swap versus which stay slot-specific
 
 
 # 4) Autoscaling Rule:
-Configure an autoscaling rule that adds instances when CPU exceeds a threshold and removes them when it drops below another (7:43). (Note: The speaker also suggests trying a scheduled autoscaling rule—such as scaling for weekday morning spikes—to prepare for similar exam scenarios
+Configure an autoscaling rule that adds instances when CPU exceeds a threshold and removes them when it drops below another
+A scheduled autoscaling rule, such as scaling for weekday morning spikes
 
 
 # 5) Backup Configuration:
