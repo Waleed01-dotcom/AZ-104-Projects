@@ -1,5 +1,6 @@
 # Project5: App Services + Autoscaling
 
+<img width="1422" height="736" alt="image" src="https://github.com/user-attachments/assets/e9189b75-ba74-4e57-afb9-7c3fac22636e" />
 
 # 1) App Service Plan:
 - Create an App Service plan with a defined SKU and region
