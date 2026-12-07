@@ -11,7 +11,8 @@
 
 
 # 3) Slot Swap:
-- Perform a swap operation between the staging and production slots to demonstrate a zero-downtime deployment (and observe which settings swap versus which stay slot-specific
+- Perform a swap operation between the staging and production slots to demonstrate a zero-downtime deployment
+- Observe which settings swap versus which stay slot-specific
 
 
 # 4) Autoscaling Rule:
