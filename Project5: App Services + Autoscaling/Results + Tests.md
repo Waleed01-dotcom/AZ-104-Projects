@@ -1,7 +1,7 @@
 # 1) App Service Plan:
 - Created RG, "RG-Project5" in WestUS 2
 - Created a Linux "ASP-Project5", in WestUS 2 (Can be diff Region from RG)
-- Pricing Plan as Premium v3 POV3 (No Zone Redundancy Required)
+- Pricing Plan as Premium v3 POV3 w Deployment Slots (No Zone Redundancy Required)
 
 
 # 2) Web App & Deployment Slots:
