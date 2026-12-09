@@ -44,7 +44,8 @@
 
 
 # 2) Log Analytics Workspace:
-- Created a LAW "LAW-Project3", in Same Region as VM "Canada Central", can be Diff Region
+- Created a LAW "LAW-Project3", in Same Region as VM, "Canada Central" (Can be Diff Region)
+- (A LAW supports Cross-Region Collection, Can Collect Logs from Multiple Resources Across Any Region/RG within Tenant)
 
 <img src="Screenshots/P2 SS1.png" alt="VM Creation">
 
