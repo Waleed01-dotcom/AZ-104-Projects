@@ -21,7 +21,7 @@
 - In WebApp's "Deployment Center" Blade: Connected GitHub Repo (Main Branch) to App Service WebApp Prod Slot, via CI/CD
 - "Workflow Option" as "Add a Workflow", this Generates an Instruction File "main_webapp-project5.yml", Uploads it to GitHub Repo
 - "Authentication Type" as "User-Assigned Identity", this Generates a Mgd Identity "oidc-msi-81ab" in Same Sub (Uses RBAC & Resides in Same RG/Region as App Service, Basic Authentication wouldn't use RBAC or Generate a Mgd Identity)
-- Upon Save, The First Build/Deploy is Triggered
+- Upon Save, The First Build/Deploy of Prod Slot is Triggered
 - (Instruction File "main_webapp-project5.yml" is added into "main" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
 - (GitHub logs into AZ Sub via "oidc-msi-81ab" Mgd Identity, Pushes Zipped Package from  "main" Branch into Prod "WebApp-Project5" to Deploy App Code)
 -
@@ -51,7 +51,7 @@
 - In Staging Slot's "Deployment Center" Blade: Connected GitHub Repo (Staging Branch) to App Service WebApp Staging Slot, via CI/CD
 - "Workflow Option", Select "Add a workflow", this Uploads a New Instruction File "staging_webapp-project5(staging).yml", to GitHub Repo's "staging" Branch
 - "Authentication Type", Select "User-assigned identity", this Generates a New Mgd Identity "oidc-msi-a8d1" for "staging" branch
-- Upon Save, Build/Deploy is Triggered
+- Upon Save, First Build & Deploy of Staging Slot is Triggered
 - (Instruction YML File is added into "staging" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
 - (GitHub logs into AZ Sub via "oidc-msi-a8d1" Mgd Identity, Pushes Zipped Package from "staging" Branch into Staging "WebApp-Project5/staging" to Deploy App Code)
 -
