@@ -15,9 +15,9 @@
 - Observe which settings swap versus which stay slot-specific
 
 
-# 4) Autoscaling Rule:
-- Configure an autoscaling rule that adds instances when CPU exceeds a threshold and removes them when it drops below another
-- A scheduled autoscaling rule, such as scaling for weekday morning spikes
+# 4) Autoscaling Setting:
+- Configure an Autoscaling Setting with a Condition that adds instances when CPU exceeds a threshold and removes them when it drops below another (Metric Based)
+- Another Condition using Scheduled Autoscaling, such as Scaling for weekday morning spikes (Schedule-Based)
 
 
 # 5) Backup Configuration:
