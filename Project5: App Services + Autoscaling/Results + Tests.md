@@ -13,8 +13,8 @@
 - Default Prod Slot
 -
 - Created a New GitHub Repo, "AZ104-Project5-WebApp"
-- Created "package.Json", App Service Reads "scripts": { "start": "node index.js" } to know how to launch App
-- Created "index.js", it's the Actual App Code, which is Pulled by App
+- Created "package.Json", App Service Reads "scripts": { "start": "node index.js" } to know How to launch App
+- Created "index.js", Actual App Code, which is Pulled by App
 - These are Created in Main Branch, Will be Connecting to Prod Slot
 - 
 - To Deploy App Code:
