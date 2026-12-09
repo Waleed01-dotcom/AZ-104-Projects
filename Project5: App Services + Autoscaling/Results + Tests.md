@@ -9,6 +9,7 @@
 - Globally Unique Name, "WebApp-Project5"
 - (This gives a PubEndpoint URL (Def Domain) "WebApp-Project5-enaeabe6hsgvhuan.westus2-01.azurewebsites.net")
 - Publish "Code", Runtime Stack as "Node 22 LTS", OS as "Linux" (As ASP is Linux)
+- AppInsight Enabled
 - Default Prod Slot
 -
 - Created a New GitHub Repo, "AZ104-Project5-WebApp"
