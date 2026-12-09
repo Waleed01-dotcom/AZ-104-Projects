@@ -69,6 +69,7 @@
 - (For Env Variable "ApplicationInsightsAgent_EXTENSION_VERSION" Not getting Swapped from Prod to Staging; AppInsights was Only Enabled on Prod Slot Upon WebApp Creation, For Staging Slot; Can Enable After Slot Creation)
 -
 - Accessing Both Slots' Live Running Apps via Their Def Domains, Proves Swap Worked as Expected (Zero-Downtime Deployment)
+- Swapped Slots back to Original for Clean Labelling
 
 
 # 4) Autoscaling Rule:
