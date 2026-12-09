@@ -4,25 +4,54 @@
 - Pricing Plan as Premium v3 POV3 w Deployment Slots (No Zone Redundancy Required)
 
 
-# 2) Web App & Deployment Slots:
+# 2A) WebApp & Deployment Slots:
 - Created an App Service (WebApp), In Same Region as ASP (West US 2, as App Service has to Reside in ASP)
 - Globally Unique Name, "WebApp-Project5"
 - (This gives a PubEndpoint URL (Def Domain) "WebApp-Project5-enaeabe6hsgvhuan.westus2-01.azurewebsites.net")
 - Publish "Code", Runtime Stack as "Node 22 LTS", OS as "Linux" (As ASP is Linux)
+- Default Prod Slot
 -
 - Created a New GitHub Repo, "AZ104-Project5-WebApp"
-- Created "package.Json" & "index.js"
+- Created "package.Json", App Service Reads "scripts": { "start": "node index.js" } to know how to launch App
+- Created "index.js", it's the Actual App Code, which is Pulled by App
+- These are Created in Main Branch, Will be Connecting to Prod Slot
 - 
-- In WebApp's "Deployment Center" Blade: Connected GitHub Repo to App Service WebApp, for App Code Deployment (CI/CD)
-- "Workflow Option" as "Add a Workflow", this Generates an Instruction File "main_webapp-project5.yml", For GitHub, adds it to GitHub Repo
-- "Authentication Type" as "User-Assigned Identity", this Generates a Mgd Identity "oidc-msi-81ab" in Same Sub (Resides in Same RG/Region as App Service)
+- To Deploy App Code:
+- In WebApp's "Deployment Center" Blade: Connected GitHub Repo (Main Branch) to App Service WebApp Prod Slot, via CI/CD
+- "Workflow Option" as "Add a Workflow", this Generates an Instruction File "main_webapp-project5.yml", Uploads it to GitHub Repo
+- "Authentication Type" as "User-Assigned Identity", this Generates a Mgd Identity "oidc-msi-81ab" in Same Sub (Uses RBAC & Resides in Same RG/Region as App Service, Basic Authentication wouldn't use RBAC or Generate a Mgd Identity)
 - Upon Save, The First Build/Deploy is Triggered
-- (Instruction File "main_webapp-project5.yml" is added into GitHub Repo, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
-- (GitHub logs into AZ Sub via "oidc-msi-81ab" Mgd Identity, Pushes Zipped Package into "WebApp-Project5" to Deploy App Code)
+- (Instruction File "main_webapp-project5.yml" is added into "main" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
+- (GitHub logs into AZ Sub via "oidc-msi-81ab" Mgd Identity, Pushes Zipped Package from  "main" Branch into Prod "WebApp-Project5" to Deploy App Code)
+-
+- Under WebApps's Blade, Added an Env Variable "App_ENV", w Value "Production Env"
+- Deployment Slot Setting Enabled, as this Pins Env Variable to Prod Slot, Despite Slot Swaps
+- (Env Variable being a Runtime Variable injected directly into Server's OS Memory, App Code "process.env.APP_ENV" in "index.js", Pulls it & Changes "Def Env" to "Prod Env", without us editing)
+- 
 - App Code Deployed, Accessing Web App's Def Domain (PubEndpoint) Proves
 - (As this is a CI/CD Pipeline, Anytime "index.js" is Editted/Commited in GitHub, it Auto-Rebuilds Updated Package, Pushes it to WebApp)
 
 
-# 3) Slot Swap
-- Above was "Prod" Slot
-- Now Deploying "Staging" Slot
+# 2B) Deploying "Staging" Slot (WebApp-Project5-staging)
+- WebApp's Blade, Under Deployment Slots, Add Slot
+- Name "staging", Gets Own Def Domain/PubEndpoint URL (webapp-project5-staging-ajbng4c2escya4ew.westus2-01.azurewebsites.net)
+-
+- Under Staging Blade, Added Env Variable, "App_Env" w Value "Staging Env", Deployment Slot Setting Enabled
+-
+- In GitHub, Created New Branch "staging" (Sourced from "main")
+- "staging" Branch has everything (App Code & YML) Copied Over from "main" branch
+- In "index.js", changed "Version: 1.0 (Production)" to "Version: 2.0 (Staging)"
+-
+- In "Package.json", can Optionally change "Version: 1.0.0" to "Version: 2.0.0", though this line is Not Read by WebApp, will have No Effects
+-
+- For "main_webapp-project5.yml", as that's Coded to Only Push to "main" branch, having it stay in "staging" branch will have No Effects on Staging App Deployment
+- 
+- To Deploy App Code (Same Mechanism as 2A)
+- In Staging Slot's "Deployment Center" Blade: Connected GitHub Repo (Staging Branch) to App Service WebApp Staging Slot, via CI/CD
+- "Workflow Option", Select "Add a workflow", this Uploads a New Instruction File "staging_webapp-project5(staging).yml", to GitHub Repo's "staging" Branch
+- "Authentication Type", Select "User-assigned identity", this Generates a New Mgd Identity "oidc-msi-a8d1" for "staging" branch
+- Upon Save, Build/Deploy is Triggered
+- (Instruction YML File is added into "staging" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
+- (GitHub logs into AZ Sub via "oidc-msi-a8d1" Mgd Identity, Pushes Zipped Package from "staging" Branch into Staging "WebApp-Project5/staging" to Deploy App Code)
+-
+- 
