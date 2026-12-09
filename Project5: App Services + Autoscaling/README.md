@@ -15,7 +15,7 @@
 - Observe which settings swap versus which stay slot-specific
 
 
-# 4) Autoscaling Setting:
+# 4) AutoScaling:
 - Configure an Autoscaling Setting with a Condition that adds instances when CPU exceeds a threshold and removes them when it drops below another (Metric-Based)
 - Another Condition using Scheduled Autoscaling, such as Scaling for weekday morning spikes (Schedule-Based)
 
