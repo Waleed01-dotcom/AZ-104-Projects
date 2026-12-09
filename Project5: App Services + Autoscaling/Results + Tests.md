@@ -58,4 +58,11 @@
 
 
 # 3) Slot Swap:
-- 
+- (ASP's Shared Compute/RAM: All Deployment Slots Added are Hosted on Same ASP's VM Instances, All Apps/Deployment Slots in ASP share Same CPU/RAM)
+- In Prod WebApp's "Deployment Slots" Blade, Swapped Prod Slot w Staging Slot
+-
+- App Code & Env Variables, Swapped bw Slots
+- Except "App_Env" Env Variables due to  "Deployment Slot Setting" Enabled
+- (For Env Variable "ApplicationInsightsAgent_EXTENSION_VERSION" Not getting Swapped from Prod to Staging; AppInsights was Only Enabled on Prod Slot)
+-
+- Accessing Both Slots' Live Running Apps via Their Def Domains, Proves Swap as Expected
