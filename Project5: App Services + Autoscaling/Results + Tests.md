@@ -60,6 +60,8 @@
 
 # 3) Slot Swap:
 - (ASP's Shared Compute/RAM: All Deployment Slots Added are Hosted on Same ASP's VM Instances, All Apps/Deployment Slots in ASP share Same CPU/RAM)
+- (Directly or Indirectly: Restarting/Stopping an App Service like "WebApp-Project5", Only Affects that Specific Prod Slot - Does Not Affect: Underlying VM Instance, Any Other Slots or Apps Hosted on that VM)
+- 
 - In Prod WebApp's "Deployment Slots" Blade, Swapped Prod Slot w Staging Slot
 -
 - App Code & Env Variables, Swapped bw Slots
