@@ -28,7 +28,7 @@
 - Deployment Slot Setting Enabled, as this Pins Env Variable to Prod Slot, Despite Slot Swaps
 - (Env Variable being a Runtime Variable injected directly into Server's OS Memory, App Code "process.env.APP_ENV" in "index.js", Pulls it & Changes "Def Env" to "Prod Env", without us editing)
 - 
-- App Code Deployed & Runs Live, Accessing Web App's Def Domain (PubEndpoint) Proves
+- App Code Deployed & Prod WebApp Runs Live, Accessing Def Domain (PubEndpoint) Proves
 - (As this is a CI/CD Pipeline, Anytime "index.js" is Editted/Commited in GitHub, it Auto-Rebuilds Updated Package, Pushes it to WebApp)
 
 
@@ -54,7 +54,7 @@
 - (Instruction YML File is added into "staging" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
 - (GitHub logs into AZ Sub via "oidc-msi-a8d1" Mgd Identity, Pushes Zipped Package from "staging" Branch into Staging "WebApp-Project5/staging" to Deploy App Code)
 -
-- App Code Deployed & Runs Live, Accessing Staging Web App's Def Domain (PubEndpoint) Proves
+- App Code Deployed & Staging App Runs Live, Accessing Def Domain (PubEndpoint) Proves
 
 
 # 3) Slot Swap:
