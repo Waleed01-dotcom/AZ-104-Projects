@@ -65,7 +65,7 @@
 - 
 - In Prod WebApp's "Deployment Slots" Blade, Swapped Prod Slot w Staging Slot
 -
-- App Code & Env Variables, Swapped bw Slots
+- App Code (Zipped Package) & Env Variables, Swapped bw Slots
 - Except "App_Env" Env Variables due to  "Deployment Slot Setting" Enabled
 - (For Env Variable "ApplicationInsightsAgent_EXTENSION_VERSION" Not getting Swapped from Prod to Staging; AppInsights was Only Enabled on Prod Slot Upon WebApp Creation, For Staging Slot; Can Enable After Slot Creation)
 -
