@@ -82,14 +82,25 @@
 - (Def Condition Cannot be Schedule-Based/Have a Set Schedule, as it's Executed when No Other Conditions Match)
 - To Create Metric Trigger Rules (Scale Rules), Select "Add a Rule" to Add Scale-Out Rule
 -
-- Add Scale-In Rule; Select "Add a Rule" Again
+- Select "Add a Rule" Again, To Add Scale-In Rule
 - (Under Condition's Instance Limits, "Default" will AutoScale to that Number in case there's a Problem Reading Resource (App) Metrics, Unless At That Point Instance Count is Already Above Default)
 -
 - Testing Metric-Based Condition
 - In "WebApp-Project5" Blade, Under "Dev Tool", "SSH", Select "Go" (Opens an SSH Terminal in New Browser Tab)
 - (SSH IP 169.254.130.3 is an Internal link-local Docker bridge IP Assigned strictly to The Running App (WebApp) Container, inside Underlying VM Instance)
 - Ran Cmd to Burn CPU, Spawning 2 Background Loop Jobs to Push Single P0v3 vCPU to ~100% Usage
-- Raises Instance Count By 1, Totalling 2
+- Raises Instance Count By 1, Totalling 2 (Scale Out Rule Succeeds)
 - 
 - Ran Cmd, to Kill Background Loop Jobs
-- Drops Instance Count by 1, Totalling back to 1
+- Drops Instance Count by 1, Totalling back to 1 (Scale In Rule Succeeds)
+
+
+# 4B) AutoScaling via Schedule-Based Condition
+- In "AutoScale Setting" Blade, Select "Add Scale Condition", Name "Weekday-Morning-Spike"
+- (FYI An Active Schedule-Based Condition Overrides Default Condition)
+-
+- Testing Schedule-Based Condition
+- When Start Time hits, Instance Jumps to 2, Purely on Schedule (Scales Out)
+-
+- When End Time Hits, Instance Drops back to 1, Purely on Schedule (Scales In)
+- 
