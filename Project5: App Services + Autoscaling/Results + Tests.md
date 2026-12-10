@@ -26,7 +26,7 @@
 - (Instruction File "main_webapp-project5.yml" is added into "main" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
 - (GitHub logs into AZ Sub via "oidc-msi-81ab" Mgd Identity, Pushes Zipped Package from  "main" Branch into Prod "WebApp-Project5" to Deploy App Code)
 -
-- Under WebApps's Blade, Added an Env Variable "App_ENV", w Value "Production Env"
+- Under WebApps's Blade, Added an Env Variable App Setting "App_ENV", w Value "Production Env"
 - Deployment Slot Setting Enabled, as this Pins Env Variable to Prod Slot, Despite Slot Swaps
 - (Env Variable being a Runtime Variable injected directly into Server's OS Memory, App Code "process.env.APP_ENV" in "index.js", Pulls it & Changes "Def Env" to "Prod Env", without us editing)
 - 
@@ -38,7 +38,7 @@
 - WebApp's Blade, Under Deployment Slots, Add Slot
 - Name "staging", Gets Own Def Domain/PubEndpoint URL (webapp-project5-staging-ajbng4c2escya4ew.westus2-01.azurewebsites.net)
 -
-- Under Staging Blade, Added Env Variable, "App_Env" w Value "Staging Env", Deployment Slot Setting Enabled
+- Under Staging Blade, Added Env Variable App Setting, "App_Env" w Value "Staging Env", Deployment Slot Setting Enabled
 -
 - In GitHub, Created New Branch "staging" (Sourced from "main")
 - "staging" Branch has everything (App Code & YML) Copied Over from "main" branch
@@ -65,15 +65,16 @@
 - 
 - In Prod WebApp's "Deployment Slots" Blade, Swapped Prod Slot w Staging Slot
 -
-- App Code (Zipped Package) & Env Variables, Swapped bw Slots
-- Except "App_Env" Env Variables due to  "Deployment Slot Setting" Enabled
-- (For Env Variable "ApplicationInsightsAgent_EXTENSION_VERSION" Not getting Swapped from Prod to Staging; AppInsights was Only Enabled on Prod Slot Upon WebApp Creation, For Staging Slot; Can Enable After Slot Creation)
+- App Code (Zipped Package), Env Variables (App Settings/Connection Strings), Get Swapped bw Slots
+- Except Slot Sticky Env Variables, like "App_Env" App Setting having  "Deployment Slot Setting" Enabled
+- (For App Setting "ApplicationInsightsAgent_EXTENSION_VERSION" Not getting Swapped from Prod to Staging; AppInsights was Only Enabled on Prod Slot Upon WebApp Creation, For Staging Slot; Can Enable AppInsights After Slot Creation)
 -
 - Accessing Both Slots' Live Running Apps via Their Def Domains, Proves Swap Worked as Expected (Zero-Downtime Deployment)
 - Swapped Slots back to Original for Clean Labelling
 
 
 # 4A) AutoScaling via Metric-Based Condition:
+- (Applies to All Apps/Slots in ASP)
 - In ASP's Blade, Select "Scale Out"; Under "Scaling", Select "Rule-Based"
 - 
 - In "AutoScale Setting" Blade, Select "Custom Autoscale"
@@ -85,7 +86,7 @@
 - Select "Add a Rule" Again, To Add Scale-In Rule
 - (Under Condition's Instance Limits, "Default" will AutoScale to that Number in case there's a Problem Reading Resource (App) Metrics, Unless At That Point Instance Count is Already Above Default)
 -
-- Testing Metric-Based Condition
+- Testing Metric-Based Condition (Can Test from Any App/Slot, Outcome Reflects Identically, as VM Instances are Shared Entirely)
 - In "WebApp-Project5" Blade, Under "Dev Tool", "SSH", Select "Go" (Opens an SSH Terminal in New Browser Tab)
 - (SSH IP 169.254.130.3 is an Internal link-local Docker bridge IP Assigned strictly to The Running App (WebApp) Container, inside Underlying VM Instance)
 - Ran Cmd to Burn CPU, Spawning 2 Background Loop Jobs to Push Single P0v3 vCPU to ~100% Usage
@@ -96,10 +97,11 @@
 
 
 # 4B) AutoScaling via Schedule-Based Condition
+- (Applies to All Apps/Slots in ASP)
 - In "AutoScale Setting" Blade, Select "Add Scale Condition", Name "Weekday-Morning-Spike"
-- (FYI An Active Schedule-Based Condition Overrides Default Condition)
+- (FYI An Active Schedule-Based Condition Overrides "Default" Condition)
 -
-- Testing Schedule-Based Condition
+- Testing Schedule-Based Condition (Can Test from Any App/Slot, Outcome Reflects Identically, as VM Instances are Shared Entirely)
 - When Start Time hits, Instance Jumps to 2, Purely on Schedule (Scales Out)
 -
 - When End Time Hits, Instance Drops back to 1, Purely on Schedule (Scales In)
