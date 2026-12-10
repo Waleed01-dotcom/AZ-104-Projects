@@ -37,8 +37,8 @@
 # 4) NSG
 - Associated to "Subnet-PvtEndpoint"
 - Created An Inbound Rule w Priority 100, Allowing "Subnet-Resources" to Reach "Subnet-PvtEndpoint"
-- Created Another Inbound Rule w Priority 4000, Denying Any "VNet" to Reach "Any" (Subnet-PvtEndpoint)
-- Created An Outbound Rule w Priority 4000, Denying "Any" (Subnet-PvtEndpoint) to Reach Any "VNet"
+- Created Another Inbound Rule w Priority 4000, Denying "VNet" (VNet-Project2, Connected/Peered VNets), to Reach "Any" (Subnet-PvtEndpoint)
+- Created An Outbound Rule w Priority 4000, Denying "Any" (Subnet-PvtEndpoint) to Reach "VNet" (VNet-Project2, Connected/Peered VNets)
 - ("Subnet-PvtEndpoint" still Auto-Sends Response Packets to "Subnet-Resources", despite Deny Rule)
 
 <img src="Screenshots/SS5.png" alt="VM Creation">
