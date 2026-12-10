@@ -11,7 +11,7 @@
 
 # 2) Storage Account with Public Network Access Disabled
 - Created a SA "saproject2" in East US
-- SA Itself does not reside in a VNet
+- (SAs themselves don't Reside in a VNet)
 
 <img src="Screenshots/SS3.png" alt="VM Creation">
 
