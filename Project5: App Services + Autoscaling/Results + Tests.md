@@ -103,4 +103,7 @@
 - When Start Time hits, Instance Jumps to 2, Purely on Schedule (Scales Out)
 -
 - When End Time Hits, Instance Drops back to 1, Purely on Schedule (Scales In)
+
+
+# 5) Backup Configuration:
 - 
