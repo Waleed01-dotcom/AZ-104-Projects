@@ -8,6 +8,7 @@
 - Created an App Service (WebApp), In Same Region as ASP (West US 2, as App Service has to Reside in ASP)
 - Globally Unique Name, "WebApp-Project5"
 - (This gives a PubEndpoint URL (Def Domain) "WebApp-Project5-enaeabe6hsgvhuan.westus2-01.azurewebsites.net")
+- (WebApp's Pub/Pvt IP is Not Same as Underlying VM Instance's Pub/Pvt IP, as this VM is PAAS/MS Mngd)
 - Publish "Code", Runtime Stack as "Node 22 LTS", OS as "Linux" (As ASP is Linux)
 - AppInsight Enabled
 - Default Prod Slot
@@ -72,5 +73,23 @@
 - Swapped Slots back to Original for Clean Labelling
 
 
-# 4) Autoscaling Rule:
+# 4A) AutoScaling via Metric-Based Condition:
+- In ASP's Blade, Select "Scale Out"; Under "Scaling", Select "Rule-Based"
+- 
+- In "AutoScale Setting" Blade, Select "Custom Autoscale"
+- Name AutoScale Setting "AutoScale-ASP-Project5"
+- Under "Default" Condition, Set "Scale Mode" as "Based on Metric", Set Instance Limits for this Condition as Min 1, Max 3, Def 1
+- (Def Condition Cannot be Schedule-Based/Have a Set Schedule, as it's Executed when No Other Conditions Match)
+- To Create Metric Trigger Rules (Scale Rules), Select "Add a Rule" to Add Scale-Out Rule
 -
+- Add Scale-In Rule; Select "Add a Rule" Again
+- (Under Condition's Instance Limits, "Default" will AutoScale to that Number in case there's a Problem Reading Resource (App) Metrics, Unless At That Point Instance Count is Already Above Default)
+-
+- Testing Metric-Based Condition
+- In "WebApp-Project5" Blade, Under "Dev Tool", "SSH", Select "Go" (Opens an SSH Terminal in New Browser Tab)
+- (SSH IP 169.254.130.3 is an Internal link-local Docker bridge IP Assigned strictly to The Running App (WebApp) Container, inside Underlying VM Instance)
+- Ran Cmd to Burn CPU, Spawning 2 Background Loop Jobs to Push Single P0v3 vCPU to ~100% Usage
+- Raises Instance Count By 1, Totalling 2
+- 
+- Ran Cmd, to Kill Background Loop Jobs
+- Drops Instance Count by 1, Totalling back to 1
