@@ -2,6 +2,8 @@
 - Created RG, "RG-Project5" in WestUS 2
 - Created a Linux "ASP-Project5", in WestUS 2 (Can be diff Region from RG)
 - Pricing Plan as Premium v3 POV3 w Deployment Slots (No Zone Redundancy Required)
+  
+<img src="Screenshots/P1 SS1.png" alt="VM Creation">
 
 
 # 2A) WebApp & Deployment Slots:
