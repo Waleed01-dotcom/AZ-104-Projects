@@ -91,10 +91,12 @@
 
 # 3) Slot Swap:
 - (ASP's Shared Compute/RAM: All Deployment Slots Added are Hosted on Same ASP's VM Instances, All Apps/Deployment Slots in ASP share Same CPU/RAM)
-- (Directly or Indirectly: Restarting/Stopping an App Service like "WebApp-Project5", Only Affects that Specific Prod Slot - Does Not Affect: Underlying VM Instance, Any Other Slots or Apps Hosted on that VM)
-- 
+- (Directly or Indirectly: Restarting/Stopping an App Service like "WebApp-Project5", Only Affects that Specific Prod Slot - Does Not Affect: Underlying VM, Any Other Slots or Apps Hosted on that VM)
+
 - In Prod WebApp's "Deployment Slots" Blade, Swapped Prod Slot w Staging Slot
--
+
+<img src="Screenshots/P3 SS1 Swap.png" alt="VM Creation">
+
 - App Code (Zipped Package), Env Variables (App Settings/Connection Strings), Get Swapped bw Slots
 - Except Slot Sticky Env Variables, like "App_Env" App Setting having  "Deployment Slot Setting" Enabled
 - (For App Setting "ApplicationInsightsAgent_EXTENSION_VERSION" Not getting Swapped from Prod to Staging; AppInsights was Only Enabled on Prod Slot Upon WebApp Creation, For Staging Slot; Can Enable AppInsights After Slot Creation)
