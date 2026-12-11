@@ -98,7 +98,7 @@
 - Drops Instance Count by 1, Totalling back to 1 (Scale In Rule Succeeds)
 
 
-# 4B) AutoScaling via Schedule-Based Condition
+# 4B) AutoScaling via Schedule-Based Condition:
 - (Applies to All Apps/Slots in ASP)
 - In "AutoScale Setting" Blade, Select "Add Scale Condition", Name "Weekday-Morning-Spike"
 - (FYI An Active Schedule-Based Condition Overrides "Default" Condition)
