@@ -113,13 +113,13 @@
 # 5) Backup Configuration:
 - Created a SA "saproject5backups", LRS, in Same Region (WestUS2), as "WebApp-Project5"
 - (Has to be Same Sub as Target App, Can be Diff Region, would cost more for Cross-Region Communication)
-- Pub Network Access Enabled, as "WebApp-Project5" will Reach SA Container Over Pub Internet, via Auto-Generated SAS Token
-- (We don't have to create SAS Tokens for Custom Backup Conifg) - (SAS Tokens can Also be used w Pub Network Access Disabled, via VNet/PvtEndpoint)
+- Pub Network Access Enabled, as "WebApp-Project5" will Reach SA Container Over Pub Internet, via Auto-Generated (BTS Mngd) SAS Token w Expiry of 50+ Years
+- (FYI SAS Tokens can Also be Generated w Pub Network Access Disabled, via VNet/PvtEndpoint)
 - Created a Container in SA, "container-webappproj5"
 - (Anonymous Access Disabled/Private, as SAS Overrides Container Level Anonymous Access Setting)
 -
 - In "WebApp-Project5"'s "Backup Blade" (Automatic Backups are being taken already, Config Can't be Changed)
-- Select "Configure Custom Backups"
+- Select "Configure Custom Backups", Time Zone as Local EST (UTC-5)
 - (Setting "Retention Days" to 0, Means Keep Forever, Set to 7)
 - ("Keep at least one backup" Enabled, So Retention Cleanup After 7 Days, Never deletes Last Remaining Backup)
 - (Auto Backups are Cleaned-Up After 30 Days)
@@ -128,3 +128,4 @@
 - When Start Time Hits, First Custom Backup is taken, Backup Data Stored in Target SA Container
 - WebApp continues taking Custom Auto-Backups Every Hour as set, We can do a Manual Backup via "Backup Now" Opt
 - We can Restore Any Backup from Backups List
+- (Auto Backups Data is stored in MS Mngd SA as LRS (Same DC as WebApp), Can't Protect Against Full Region Outage) - (Custom Backups Stored in a GRS SA are used for Cross-Region DR)
