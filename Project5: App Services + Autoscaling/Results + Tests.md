@@ -5,7 +5,6 @@
   
 <img src="Screenshots/P1 SS1.png" alt="VM Creation">
 
-
 # 2A) WebApp & Deployment Slots:
 - Created an App Service (WebApp), In Same Region as ASP (West US 2, as App Service has to Reside in ASP)
 - Globally Unique Name, "WebApp-Project5"
@@ -14,12 +13,17 @@
 - Publish "Code", Runtime Stack as "Node 22 LTS", OS as "Linux" (As ASP is Linux)
 - AppInsight Enabled
 - Default Prod Slot
--
+  
+<img src="Screenshots/P2 SS1.png" alt="VM Creation">
+
 - Created a New GitHub Repo, "AZ104-Project5-WebApp"
 - Created "package.Json", App Service Reads "scripts": { "start": "node index.js" } to know How to launch App
 - Created "index.js", Actual App Code, which is Pulled by App
 - These are Created in Main Branch, Will be Connecting to Prod Slot
-- 
+
+<img src="Screenshots/P2 SS2.png" alt="VM Creation">
+<img src="Screenshots/P2 SS3.png" alt="VM Creation">
+
 - To Deploy App Code:
 - In WebApp's "Deployment Center" Blade: Connected GitHub Repo (Main Branch) to App Service WebApp Prod Slot, via CI/CD
 - "Workflow Option" as "Add a Workflow", this Generates an Instruction File "main_webapp-project5.yml", Uploads it to GitHub Repo
@@ -27,29 +31,47 @@
 - Upon Save, The First Build/Deploy of Prod Slot is Triggered
 - (Instruction File "main_webapp-project5.yml" is added into "main" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
 - (GitHub logs into AZ Sub via "oidc-msi-81ab" Mgd Identity, Pushes Zipped Package from  "main" Branch into Prod "WebApp-Project5" to Deploy App Code)
--
+
+<img src="Screenshots/P2 SS4.png" alt="VM Creation">
+<img src="Screenshots/P2 SS4.2.png" alt="VM Creation">
+<img src="Screenshots/P2 SS4.3.png" alt="VM Creation">
+<img src="Screenshots/P2 SS5.png" alt="VM Creation">
+<img src="Screenshots/P2 SS6.png" alt="VM Creation">
+<img src="Screenshots/P2 SS7 YML File.png" alt="VM Creation">
+<img src="Screenshots/P2 SS8 oidc.png" alt="VM Creation">
+
 - Under WebApps's Blade, Added an Env Variable App Setting "App_ENV", w Value "Production Env"
 - Deployment Slot Setting Enabled, as this Pins Env Variable to Prod Slot, Despite Slot Swaps
-- (Env Variable being a Runtime Variable injected directly into Server's OS Memory, App Code "process.env.APP_ENV" in "index.js", Pulls it & Changes "Def Env" to "Prod Env", without us editing)
-- 
-- App Code Deployed & Prod WebApp Runs Live, Accessing Def Domain (PubEndpoint) Proves
+- (Env Variable being a Runtime Variable injected directly into Server's OS Memory, App Code "process.env.APP_ENV" in "index.js", Pulls it & Changes "Def Env" to "Prod Env", without us editing code)
+  
+  <img src="Screenshots/P2 SS9 Env Variable.png" alt="VM Creation">
+  
+- App Code Deployed & Prod WebApp Runs Live, Accessing WebApp via Def Domain (PubEndpoint) Proves
 - (As this is a CI/CD Pipeline, Anytime "index.js" is Editted/Commited in GitHub, it Auto-Rebuilds Updated Package, Pushes it to WebApp)
 
+<img src="Screenshots/P2 SS10 Access WebApp.png" alt="VM Creation">
 
 # 2B) Deploying "Staging" Slot (WebApp-Project5-staging):
 - WebApp's Blade, Under Deployment Slots, Add Slot
 - Name "staging", Gets Own Def Domain/PubEndpoint URL (webapp-project5-staging-ajbng4c2escya4ew.westus2-01.azurewebsites.net)
--
+
+<img src="Screenshots/P2 SS11 Staging Slot.png" alt="VM Creation">
+<img src="Screenshots/P2 SS12.png" alt="VM Creation">
+
 - Under Staging Blade, Added Env Variable App Setting, "App_Env" w Value "Staging Env", Deployment Slot Setting Enabled
--
+
+<img src="Screenshots/P2 SS13 Env Variable.png" alt="VM Creation">
+
 - In GitHub, Created New Branch "staging" (Sourced from "main")
 - "staging" Branch has everything (App Code & YML) Copied Over from "main" branch
 - In "index.js", changed "Version: 1.0 (Production)" to "Version: 2.0 (Staging)"
--
 - In "Package.json", can Optionally change "Version: 1.0.0" to "Version: 2.0.0", though this line is Not Read by WebApp, will have No Effects
--
 - For "main_webapp-project5.yml", as that's Coded to Only Push to "main" branch, having it stay in "staging" branch will have No Effects on Staging App Deployment
-- 
+
+<img src="Screenshots/P2 SS14 Staging Branch.png" alt="VM Creation">
+<img src="Screenshots/P2 SS15.png" alt="VM Creation">
+<img src="Screenshots/P2 SS16.png" alt="VM Creation">
+  
 - To Deploy App Code (Same Mechanism as 2A)
 - In Staging Slot's "Deployment Center" Blade: Connected GitHub Repo (Staging Branch) to App Service WebApp Staging Slot, via CI/CD
 - "Workflow Option", Select "Add a workflow", this Uploads a New Instruction File "staging_webapp-project5(staging).yml", to GitHub Repo's "staging" Branch
@@ -57,9 +79,15 @@
 - Upon Save, First Build & Deploy of Staging Slot is Triggered
 - (Instruction YML File is added into "staging" Branch, GitHub Reads It, Packages (Builds) "index.js" & "package.json" into a Zipped Package)
 - (GitHub logs into AZ Sub via "oidc-msi-a8d1" Mgd Identity, Pushes Zipped Package from "staging" Branch into Staging "WebApp-Project5/staging" to Deploy App Code)
--
+
+<img src="Screenshots/P2 SS17 Deployment Center.png" alt="VM Creation">
+<img src="Screenshots/P2 SS19.png" alt="VM Creation">
+<img src="Screenshots/P2 SS20.png" alt="VM Creation">
+<img src="Screenshots/P2 SS18 YML.png" alt="VM Creation">
+
 - App Code Deployed & Staging App Runs Live, Accessing Def Domain (PubEndpoint) Proves
 
+<img src="Screenshots/P2 SS21 Access StagingWebApp.png" alt="VM Creation">
 
 # 3) Slot Swap:
 - (ASP's Shared Compute/RAM: All Deployment Slots Added are Hosted on Same ASP's VM Instances, All Apps/Deployment Slots in ASP share Same CPU/RAM)
