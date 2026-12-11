@@ -80,11 +80,13 @@
 - In "AutoScale Setting" Blade, Select "Custom Autoscale"
 - Name AutoScale Setting "AutoScale-ASP-Project5"
 - Under "Default" Condition, Set "Scale Mode" as "Based on Metric", Set Instance Limits for this Condition as Min 1, Max 3, Def 1
-- (Def Condition Cannot be Schedule-Based/Have a Set Schedule, as it's Executed when No Other Conditions Match)
+- (Def Condition Cannot be Schedule-Based/Have a Set Schedule, as it's Executed when No Other Conditions are being Executed)
 - To Create Metric Trigger Rules (Scale Rules), Select "Add a Rule" to Add Scale-Out Rule
 -
 - Select "Add a Rule" Again, To Add Scale-In Rule
-- (Under Condition's Instance Limits, "Default" will AutoScale to that Number in case there's a Problem Reading Resource (App) Metrics, Unless At That Point Instance Count is Already Above Default)
+- (Under Condition's Instance Limits, For "Default", Acts as a Safety Fallback:)
+- (When Scaling Out/In Rules are Set in Condition, and In Case Resource (App) Metrics become Unavailable, "Default" will AutoScale Count to that Number, Unless Count is Already Above "Default")
+- (If there are No Scaling Out/In Rules Set in Condition, "Default" will AutoScale Count to that Number, Unless Count is Already Above "Default")
 -
 - Testing Metric-Based Condition (Can Test from Any App/Slot, Outcome Reflects Identically, as VM Instances are Shared Entirely)
 - In "WebApp-Project5" Blade, Under "Dev Tool", "SSH", Select "Go" (Opens an SSH Terminal in New Browser Tab)
@@ -104,7 +106,8 @@
 - Testing Schedule-Based Condition (Can Test from Any App/Slot, Outcome Reflects Identically, as VM Instances are Shared Entirely)
 - When Start Time hits, Instance Jumps to 2, Purely on Schedule (Scales Out)
 -
-- When End Time Hits, Instance Drops back to 1, Purely on Schedule (Scales In)
+- When End Time Hits, Instance Drops back to 1 as this Condition's Execution Ends
+- ("Default" Condition Takes Over, w Min 1 Instance)
 
 
 # 5) Backup Configuration:
