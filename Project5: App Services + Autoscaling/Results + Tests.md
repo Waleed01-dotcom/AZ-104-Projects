@@ -5,6 +5,7 @@
   
 <img src="Screenshots/P1 SS1.png" alt="VM Creation">
 
+
 # 2A) WebApp & Deployment Slots:
 - Created an App Service (WebApp), In Same Region as ASP (West US 2, as App Service has to Reside in ASP)
 - Globally Unique Name, "WebApp-Project5"
