@@ -113,7 +113,7 @@
 # 5) Backup Configuration:
 - Created a SA "saproject5backups", LRS, in Same Region (WestUS2), as "WebApp-Project5"
 - (Has to be Same Sub as Target App, Can be Diff Region, would cost more for Cross-Region Communication)
-- Pub Network Access Enabled, as "WebApp-Project5" will Reach SA Container Over Pub Internet, via Auto-Generated (BTS Mngd) SAS Token w Expiry of 50+ Years
+- Pub Network Access Enabled, as "WebApp-Project5" will Reach SA Container Over Pub Internet, via Auto-Generated (BTS AZ Mngd) SAS Token, w Expiry of 50+ Years
 - (FYI SAS Tokens can Also be Generated w Pub Network Access Disabled, via VNet/PvtEndpoint)
 - Created a Container in SA, "container-webappproj5"
 - (Anonymous Access Disabled/Private, as SAS Overrides Container Level Anonymous Access Setting)
