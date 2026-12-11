@@ -125,7 +125,7 @@
 - (Auto Backups are Cleaned-Up After 30 Days)
 -
 - Tested Custom Backup Config
-- When Start Time Hits, First Custom Backup is taken, Backup Data Stored in Target SA Container
+- When Future Start Time Hits, First Custom Backup is taken, Backup Data Stored in Target SA Container
 - WebApp continues taking Custom Auto-Backups Every Hour as set, We can do a Manual Backup via "Backup Now" Opt
 - We can Restore Any Backup from Backups List
 - (Auto Backups Data is stored in MS Mngd SA as LRS (Same DC as WebApp), Can't Protect Against Full Region Outage) - (Custom Backups Stored in a GRS SA are used for Cross-Region DR)
