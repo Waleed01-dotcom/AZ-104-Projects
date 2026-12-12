@@ -189,3 +189,10 @@
 
 <img src="Screenshots/P5 SS4 Testing Custom Backup Config.png" alt="VM Creation">
 <img src="Screenshots/P5 SS5.png" alt="VM Creation">
+
+# 6) End/Delete Resources
+- Majority of Resources in West US 2
+- AppInsight, Smart Detector Alert Rule, LAW, Action Group: Were Auto-Created by Def during App Service Creation, as "AppInsights" was Enabled
+
+<img src="Screenshots/P6 SS1 End.png" alt="VM Creation">
+<img src="Screenshots/P6 SS2.png" alt="VM Creation">
