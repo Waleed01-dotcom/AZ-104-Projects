@@ -52,7 +52,7 @@
 - Created a DCR (Data Collection Rule), "dcr-win-project3", Should be in Same Region as LAW
 - Via DCR, Connected "VM-Project3" (Resource) to "LAW-Project3" (Destination)
 - Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") Collected from Resource (VM)
-- (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, from VM to LAW)
+- (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, via DCE, from VM to LAW)
 
 <img src="Screenshots/P2 SS2 DCR.png" alt="VM Creation">
 
