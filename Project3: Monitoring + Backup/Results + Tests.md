@@ -53,6 +53,7 @@
 - Via DCR, Connected "VM-Project3" (Resource) to "LAW-Project3" (Destination)
 - Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") Collected from Resource (VM)
 - (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, via DCE, from VM to LAW)
+- A VM only gets One AMA extension installed, Though We can associate multiple DCRs to Same VM (One DCR for security events going to Workspace A, One DCR for performance counters going to Workspace B)
 
 <img src="Screenshots/P2 SS2 DCR.png" alt="VM Creation">
 
