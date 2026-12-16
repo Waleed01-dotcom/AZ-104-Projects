@@ -36,7 +36,7 @@
 
 - As "Auto Resolve Alerts" was Enabled
 - 5 Min After Stopping Jobs, Another Alert Notif Email Received, stating "Alert was Resolved"
-- Alert moved from "Fired" State to "Resolved" State
+- Alert moved from "Fired" State to "Resolved" State (Stateful Alert)
 
 <img src="Screenshots/P1 SS8.png" alt="VM Creation">
 
@@ -101,7 +101,7 @@
 
 - As "Auto Resolve Alerts" was Not Enabled
 - No "Resolved" Alert Email Notif is sent
-- Alert Remains in "Fired" State
+- Alert Remains in "Fired" State (Stateless Alert)
  
 <img src="Screenshots/P2 SS11.png" alt="VM Creation">
 
