@@ -45,14 +45,15 @@
 
 # 2) Log Analytics Workspace:
 - Created a LAW "LAW-Project3", in Same Region as VM, "Canada Central" (Can be Diff Region)
-- (A LAW supports Cross-Region Collection, Can Collect Logs from Multiple Resources Across Any Region/RG within Tenant)
+- (A LAW supports Cross-Region Collection via DCE, Can Collect Logs from Multiple Resources Across Any Region/RG within Tenant)
 
 <img src="Screenshots/P2 SS1.png" alt="VM Creation">
 
 - Created a DCR (Data Collection Rule), "dcr-win-project3", Should be in Same Region as LAW
 - Via DCR, Connected "VM-Project3" (Resource) to "LAW-Project3" (Destination)
 - Select Data Source (Event Log Types, in this case "Error", "Warning", "Info") Collected from Resource (VM)
-- (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, via DCE, from VM to LAW)
+- (DCR Auto-Installs AMA (AZ Monitoring Agent Ext) onto VM, To Stream Selected Event Logs, via DCR, from VM to LAW)
+- (If DCE is Config'd; AMA Streams Data from VM to DCE First, DCE forwards to DCR, DCR forwards to LAW)
 - A VM only gets One AMA extension installed, Though We can associate multiple DCRs to Same VM (One DCR for security events going to Workspace A, One DCR for performance counters going to Workspace B)
 
 <img src="Screenshots/P2 SS2 DCR.png" alt="VM Creation">
