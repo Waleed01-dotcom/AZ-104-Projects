@@ -28,7 +28,7 @@
 
 - Created an Azure Policy that Enforces a Tagging Requirement on All Resources inside the Scope that it's assigned to
 - Excluded VM Extensions as Tags cannot be added on them, Exclusions don't evaluate the Specified Resource at all
-- Marks Exisiting Resources as Non-Compliant until Required Tag is added on them, Non-Compliant Resources' Config cannot be changed until made Compliant
+- Marks Exisiting Resources as Non-Compliant until Required Tag is added on them, Non-Compliant Resources' Config cannot be Updates until Resource is made Compliant
 - Denies New Resources being created without Required Tag
 - Tested Policy by Assigning to different scopes:
 - Added Required Tag to Existing Non-Compliant Resources, as well as attempted to create New Resource without Tag = Policy Succeeded
