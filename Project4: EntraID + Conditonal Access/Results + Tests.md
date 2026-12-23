@@ -85,7 +85,7 @@
 <img src="Screenshots/P4 SS2.png" alt="VM Creation">
 
 - Testing Access Review
-- Login as Same Global Adminm into MS "My Access" Portal
+- Login as Same Global Admin into MS "My Access" Portal
 - Approved "ASmith", Denied "BJones"
 - Back in Entra Portal, Stopped AR, Completion Auto-Triggered
 - Results Auto-Applied to "SG-AccessReview" as "BJones" has been Removed
