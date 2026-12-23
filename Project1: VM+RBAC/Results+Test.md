@@ -17,9 +17,9 @@
 - Assigned to Test User "Project1User"
 - Tested User's Permissions/Access = Success
 
-<img src="Screenshots/SS2.png" alt="VM Creation">
-
 <img src="Screenshots/SS3.png" alt="VM Creation">
+
+<img src="Screenshots/SS2.png" alt="VM Creation">
 
 <img src="Screenshots/SS4.png" alt="VM Creation">
 
