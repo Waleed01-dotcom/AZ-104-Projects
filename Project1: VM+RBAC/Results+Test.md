@@ -14,8 +14,8 @@
 - Created a Test User in Entra, as "Project1User"
 - Created a Custom RBAC Role "Project1 VM Operator" at RG level Blade
 - (Custom Roles can Only be created at Sub/RG Level Blade, under "AssignableScopes" we choose which Scopes the Role can be Assigned at)
-- In "VM1-Project1" IAM Blade, Added Custom RBAC to VM Scope
-- Assigned to Test User "Project1User"
+- In "VM1-Project1" IAM Blade, Added Custom RBAC At VM Scope
+- Assigned Role to Test User "Project1User"
 - Tested User's Permissions/Access = Success
 
 <img src="Screenshots/SS3.png" alt="VM Creation">
